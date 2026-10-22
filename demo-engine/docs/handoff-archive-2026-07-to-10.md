@@ -1,3 +1,12 @@
+# Demo Engine handoff archive (2026-07-15 to 2026-10-21)
+
+Verbatim snapshot of demo-engine-handoff-2026-10-21.md taken on 2026-10-22,
+before the archive pass trimmed the live handoff. Session logs here are
+history: the live handoff and CLAUDE.md win wherever they disagree.
+Nothing below was edited.
+
+---
+
 # Maximizer Demo Engine — Handoff
 Updated: 2026-10-21 · Session: Claude Code
 
