@@ -23,3 +23,8 @@ output/
 
 # macOS
 .DS_Store
+
+# Finished deliverables live in ~/Maximizer Outputs, not this public repo
+demo-engine/Claude outputs/
+*.docx
+*.pptx
