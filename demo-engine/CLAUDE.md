@@ -181,6 +181,21 @@ Works:
   "<ISO datetime>", "AbEntryKey": "<key>"}}, "Compatibility":
   {"AbEntryKey": "2.0"}}` posted to /Create.
 
+- **IQ Boost 2.0 book questions (validated 2026-11-16, ai-early-access):**
+  "Which clients do not have an RRSP or a TFSA" is answered from the
+  balance-sheet UDFs RSP `$TYPEID(33)`, RSP Spousal `$TYPEID(436)` and TFSA
+  `$TYPEID(36)` on the household AND its linked contacts. It scans
+  **Individual-typed entries only**: Company-typed households (everything
+  made with the `{"Type":"Household"}` shape: Sokolov, Halloran, Renaud,
+  Chen, Tremblay Family...) are invisible to it. It ignores Record Type
+  (prospects are listed). To put a household on such a list, create it as
+  `{"Type":"Individual", "FirstName":..., "LastName":...}` (validated on FSE
+  2026-11-16, Gail DuPont); to keep one off, give it a balance or make it
+  Company-typed. The answer carries an on-screen caveat that it shows
+  missing records, not confirmed absence (DataHub Investments not installed).
+- **Appointment read by attendee** (`AbEntries` in SearchQuery) returns an
+  error; find appointments by Key from the manifest.
+
 Blocked:
 - **Emails cannot be fabricated.** InteractionLog rejects types 60002
   (email), 60003 (appointment), 60004 (task) on create/update. Email

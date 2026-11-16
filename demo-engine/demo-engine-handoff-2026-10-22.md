@@ -156,6 +156,22 @@ progress (see Open items).
   Downloads.
 - Cowork's sandbox cannot reach api.maximizer.com; engine runs happen on
   Lewis's Mac.
+- **2026-11-16 (ai-early-access story):** PAT renewed. SEEDED section 3
+  via `engine/seed-ai-early-access.py`: Gail DuPont (Individual-typed),
+  appointment Thu 2026-11-19 09:30 PT "Meeting with Gail DuPont" (on
+  LDYSON's calendar), RSP/TFSA balances on 11 cast households (Harris,
+  Hartfield, Lewis, Roberts, Robertson, Rogers, 2x Smith Household, Thomas,
+  Vincent, Margaret Tremblay). First-contact note HELD: LDYSON First/Last
+  still "Lewis Dyson"; run `--add-note` after the rename. Expected IQ Boost
+  2.0 list: Gail, Jones, Myles, Poulin, Quentin + junk rows Bill Graham,
+  John Smith, Jameson Thomas, loose Lou Cameron (deletion is Lewis's call).
+  Cameron baseline in manifests/ (unchanged after seed). Luke Tremblay
+  (Margaret's household) may collide with the transcript's Luc Tremblay.
+  Section 5 not started. Never refresh-story.py this story: dates are
+  anchored to the transcript (M). The Maximizer MCP connector in Claude Code (id 9df022c7...)
+  is NOT a demo tenant: DATABASE_VERTICAL = BASE, no wealth template, no
+  Investments integration, thousands of real-looking business contacts.
+  Read-only only; never seed through it.
 - MCP: the per-tenant Maximizer servers disconnected 2026-10-21. Another
   Maximizer MCP server lists `document_create`, `household_read`,
   `timeline_read` — may unblock "page in Documents" if it targets FSE
