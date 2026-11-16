@@ -188,10 +188,15 @@ Works:
   **Individual-typed entries only**: Company-typed households (everything
   made with the `{"Type":"Household"}` shape: Sokolov, Halloran, Renaud,
   Chen, Tremblay Family...) are invisible to it. It ignores Record Type
-  (prospects are listed). To put a household on such a list, create it as
-  `{"Type":"Individual", "FirstName":..., "LastName":...}` (validated on FSE
-  2026-11-16, Gail DuPont); to keep one off, give it a balance or make it
-  Company-typed. The answer carries an on-screen caveat that it shows
+  (prospects are listed). To put a household on such a list, create it as an
+  Individual-typed HOUSEHOLD (`{"Type":"Individual", "LastName":"<X>
+  Household"}`) and put the person under it as a Contact (`Type: Contact`,
+  `ParentKey`), as the cast does (validated on FSE 2026-11-16, DuPont
+  Household). Do NOT create the person as a bare Individual with
+  First/Last name: the UI shows them as a household, not a contact (Lewis,
+  2026-11-16). On a Contact, `CompanyName` is the parent's name; put the
+  employer in `Udf/$TYPEID(121)` ("Employer"). To keep a household off the
+  list, give it a balance or make it Company-typed. The answer carries an on-screen caveat that it shows
   missing records, not confirmed absence (DataHub Investments not installed).
 - **Appointment read by attendee** (`AbEntries` in SearchQuery) returns an
   error; find appointments by Key from the manifest.
@@ -231,7 +236,10 @@ Blocked:
   (inferred 2026-07-21 from KYC chart bucketing ending in December).
   Keep seeded renewal/review dates inside the current calendar year or
   the tiles drop them.
-- **Bill Graham is a broken record (2026-07-21):** AbEntry Update on him
+- **Bill Graham: DELETED 2026-11-16** with John Smith, Jameson Thomas and
+  the loose Lou Cameron Individual (wizard-test orphans; backup in
+  manifests/leftover-records-backup-2026-11-16.json). History below.
+- **Bill Graham was a broken record (2026-07-21):** AbEntry Update on him
   returns Code 0 but UDF values read back null (confirmed twice, two
   runs). He was already a suspected May-2026 wizard-test orphan (see
   handoff). Never target him for stories or report seeding; candidate

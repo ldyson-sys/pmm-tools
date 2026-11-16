@@ -157,14 +157,18 @@ progress (see Open items).
 - Cowork's sandbox cannot reach api.maximizer.com; engine runs happen on
   Lewis's Mac.
 - **2026-11-16 (ai-early-access story):** PAT renewed. SEEDED section 3
-  via `engine/seed-ai-early-access.py`: Gail DuPont (Individual-typed),
-  appointment Thu 2026-11-19 09:30 PT "Meeting with Gail DuPont" (on
-  LDYSON's calendar), RSP/TFSA balances on 11 cast households (Harris,
+  via `engine/seed-ai-early-access.py`: DuPont Household (Individual-typed)
+  with Gail DuPont as its Contact (rebuilt the same day: the first version
+  made Gail a bare Individual, which showed as a household), first-contact
+  note (2024-11-12), appointment Thu 2026-11-19 09:30 PT "Meeting with Gail
+  DuPont" (on LDYSON's calendar), RSP/TFSA balances on 11 cast households (Harris,
   Hartfield, Lewis, Roberts, Robertson, Rogers, 2x Smith Household, Thomas,
-  Vincent, Margaret Tremblay). First-contact note HELD: LDYSON First/Last
-  still "Lewis Dyson"; run `--add-note` after the rename. Expected IQ Boost
-  2.0 list: Gail, Jones, Myles, Poulin, Quentin + junk rows Bill Graham,
-  John Smith, Jameson Thomas, loose Lou Cameron (deletion is Lewis's call).
+  Vincent, Margaret Tremblay). LDYSON First/Last renamed to Barb Smith by
+  Lewis 2026-11-16. Deleted the four wizard-test orphans (Bill Graham, John
+  Smith, Jameson Thomas, loose Lou Cameron Individual) plus their one
+  opportunity and note each, on Lewis's instruction; backup in manifests/.
+  Expected IQ Boost 2.0 list (computed from live data): DuPont Household,
+  Jones, Myles, Poulin, Quentin. 18 Individual households in FSE now.
   Cameron baseline in manifests/ (unchanged after seed). Luke Tremblay
   (Margaret's household) may collide with the transcript's Luc Tremblay.
   Section 5 not started. Never refresh-story.py this story: dates are

@@ -58,11 +58,14 @@ RSP, TFSA = "Udf/$TYPEID(33)", "Udf/$TYPEID(36)"
 
 M_DATE = "2026-11-19"  # meeting day; the transcript is dated to this. Change only with the .vtt.
 
+HOUSEHOLD_NAME = "DuPont Household"  # Individual-typed household, Gail is its Contact
+EMPLOYER = "Udf/$TYPEID(121)"
 GAIL_BEFORE = {
     "FirstName": "Gail", "MiddleName": "Marie", "LastName": "DuPont",
-    "CompanyName": "Mountain View Sports", "Position": "Account Manager",
+    "Position": "Account Manager",
 }
-GAIL_UDFS = {RECORD_TYPE: "1", PRIMARY_ADVISOR: "3"}
+GAIL_UDFS = {RECORD_TYPE: "1", PRIMARY_ADVISOR: "3", EMPLOYER: "Mountain View Sports"}
+HOUSEHOLD_UDFS = {RECORD_TYPE: "1", PRIMARY_ADVISOR: "3"}
 GAIL_ADDRESS = {"AddressLine1": "10 - 210 River Road", "City": "Atlanta",
                 "StateProvince": "GA", "Country": "United States", "ZipCode": ""}
 GAIL_PHONE = "555-456-4512"
@@ -246,36 +249,8 @@ def apply() -> None:
          "M": M_DATE}
     save(m)
 
-    print("1) Gail DuPont (Individual) ...")
-    data = call("Create", {"AbEntry": {"Data": dict({"Key": None, "Type": "Individual",
-                                                     "Address": GAIL_ADDRESS,
-                                                     "Phone1": {"Number": GAIL_PHONE},
-                                                     "Email": {"Address": GAIL_EMAIL}},
-                                                    **GAIL_BEFORE)}, "Compatibility": COMPAT})
-    gail = ckey(data, "AbEntry")
-    remember(m, "records", "AbEntry", gail, "Gail DuPont (Individual)")
-    if not gail:
-        sys.exit("Gail create failed - paste this output to Claude. Nothing else written.")
-    before_notes = note_keys([gail])
-    upd = call("Update", {"AbEntry": {"Data": dict({"Key": gail}, **GAIL_UDFS)}, "Compatibility": COMPAT})
-    print(f"  udfs (Record Type, Primary Advisor): Code {upd.get('Code')}")
-    addrs = read_address(gail)
-    m["gail"] = {"key": gail, "address_keys": [a["Key"] for a in addrs]}
-    m["preexisting"] = {"luc_anne": [r["Key"] for r in
-                                     read_entries({"FirstName": {"$IN": ["Luc", "Anne"]}}, ["LastName"])]}
-    save(m)
-
-    print("2) History ...")
-    if real_name:
-        print("  SKIPPED first-contact note: LDYSON still shows a real name and the note would be\n"
-              "  stamped with it (rule 10). Rename LDYSON, then run --add-note.")
-    else:
-        add_note(m, gail)
-    data = call("Create", {"Appointment": {"Data": {
-        "Key": None, "Subject": APPT_SUBJECT,
-        "StartDate": pac_utc(M_DATE, APPT_START), "EndDate": pac_utc(M_DATE, APPT_END),
-        "AbEntries": [gail]}}, "Compatibility": COMPAT})
-    remember(m, "fixed_records", "Appointment", ckey(data, "Appointment"), f"{APPT_SUBJECT} ({M_DATE}, fixed)")
+    gail = create_gail(m, real_name)
+    before_notes = note_keys([gail, m["household"]])
 
     print("3) RSP/TFSA balances on 11 households ...")
     hh_keys = [row["Key"] for _, row, _, _ in targets]
@@ -299,9 +274,54 @@ def apply() -> None:
 
     print("4) Sweep audit notes ...")
     ours = {r["key"] for r in m.get("fixed_records", [])}
-    print(f"  swept: {sweep([gail] + hh_keys, before_notes, ours)}")
+    print(f"  swept: {sweep([gail, m['household']] + hh_keys, before_notes, ours)}")
     save(m)
     verify(m)
+
+
+def create_gail(m: dict, real_name: bool) -> str:
+    """DuPont Household (Individual-typed, so IQ Boost 2.0 sees it) with Gail as its
+    only Contact. All of Gail's before-state lives on the Contact."""
+    print("1) DuPont Household + Gail DuPont (Contact) ...")
+    data = call("Create", {"AbEntry": {"Data": {"Key": None, "Type": "Individual",
+                                                "LastName": HOUSEHOLD_NAME, "Address": GAIL_ADDRESS,
+                                                "Phone1": {"Number": GAIL_PHONE}}},
+                           "Compatibility": COMPAT})
+    hh = ckey(data, "AbEntry")
+    remember(m, "records", "AbEntry", hh, HOUSEHOLD_NAME + " (Individual-typed household)")
+    if not hh:
+        sys.exit("Household create failed - paste this output to Claude.")
+    upd = call("Update", {"AbEntry": {"Data": dict({"Key": hh}, **HOUSEHOLD_UDFS)}, "Compatibility": COMPAT})
+    print(f"  household udfs: Code {upd.get('Code')}")
+    data = call("Create", {"AbEntry": {"Data": dict({"Key": None, "Type": "Contact", "ParentKey": hh,
+                                                     "Address": GAIL_ADDRESS,
+                                                     "Phone1": {"Number": GAIL_PHONE},
+                                                     "Email": {"Address": GAIL_EMAIL}},
+                                                    **GAIL_BEFORE)}, "Compatibility": COMPAT})
+    gail = ckey(data, "AbEntry")
+    remember(m, "records", "AbEntry", gail, "Gail DuPont (Contact)")
+    if not gail:
+        sys.exit("Gail contact create failed - paste this output to Claude.")
+    upd = call("Update", {"AbEntry": {"Data": dict({"Key": gail}, **GAIL_UDFS)}, "Compatibility": COMPAT})
+    print(f"  contact udfs (Record Type, Advisor, Employer): Code {upd.get('Code')}")
+    m["household"] = hh
+    m["gail"] = {"key": gail, "address_keys": [a["Key"] for a in read_address(gail)]}
+    m["preexisting"] = {"luc_anne": [r["Key"] for r in
+                                     read_entries({"FirstName": {"$IN": ["Luc", "Anne"]}}, ["LastName"])]}
+    save(m)
+
+    print("2) History ...")
+    if real_name:
+        print("  SKIPPED first-contact note: LDYSON still shows a real name (rule 10). "
+              "Rename LDYSON, then run --add-note.")
+    else:
+        add_note(m, gail)
+    data = call("Create", {"Appointment": {"Data": {
+        "Key": None, "Subject": APPT_SUBJECT,
+        "StartDate": pac_utc(M_DATE, APPT_START), "EndDate": pac_utc(M_DATE, APPT_END),
+        "AbEntries": [gail]}}, "Compatibility": COMPAT})
+    remember(m, "fixed_records", "Appointment", ckey(data, "Appointment"), f"{APPT_SUBJECT} ({M_DATE}, fixed)")
+    return gail
 
 
 def add_note(m: dict, gail: str) -> None:
@@ -314,10 +334,16 @@ def add_note(m: dict, gail: str) -> None:
 
 def verify(m: dict) -> None:
     gail = m["gail"]["key"]
-    print("\nRead-back, Gail:")
+    print("\nRead-back, household:")
+    row = read_entries({"Key": {"$EQ": m["household"]}}, ["Type", "LastName", "Phone", RECORD_TYPE,
+                                                          PRIMARY_ADVISOR, RSP, TFSA])
+    print("  " + json.dumps(row[0] if row else {}, default=str))
+    kids = read_entries({"ParentKey": {"$EQ": m["household"]}}, ["FirstName", "LastName"])
+    print(f"  members: {[(k.get('FirstName'), k.get('LastName')) for k in kids]}")
+    print("Read-back, Gail:")
     row = read_entries({"Key": {"$EQ": gail}},
-                       ["Type", "FirstName", "MiddleName", "LastName", "CompanyName", "Position",
-                        "Email", "Phone", RECORD_TYPE, PRIMARY_ADVISOR])
+                       ["Type", "ParentKey", "FirstName", "MiddleName", "LastName", "Position",
+                        "Email", "Phone", RECORD_TYPE, PRIMARY_ADVISOR, EMPLOYER])
     print("  " + json.dumps(row[0] if row else {}, default=str))
     for a in read_address(gail):
         print("  address: " + json.dumps(a))
