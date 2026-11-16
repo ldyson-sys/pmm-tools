@@ -34,15 +34,18 @@ FINGERPRINTS = {
         "must_have": ["Peter and Mary Cameron Family", "James and Margaret Dutton Family"],
         "must_not_have": ["Cameron"],
     },
+    # 2026-11-16: the old FSE marker "Cameron" was the loose "Lou Cameron" wizard-test
+    # Individual, deleted that day. "Cameron Family" is the cast household (kept).
+    # Futureproof is still excluded by its own must_not_have below.
     "fse": {
-        "must_have": ["Cameron"],
+        "must_have": ["Cameron Family"],
         "must_not_have": ["Peter and Mary Cameron Family"],
     },
     # French FSE (MarketingFSPlusFrench), first contact 2026-10-21: NOT a clone
     # (0 shared record keys with FSE), but same field IDs with French labels.
     "fse-fr": {
         "must_have": ["Famille Dubois-Lefebvre"],
-        "must_not_have": ["Cameron", "Peter and Mary Cameron Family"],
+        "must_not_have": ["Cameron", "Cameron Family", "Peter and Mary Cameron Family"],
     },
 }
 

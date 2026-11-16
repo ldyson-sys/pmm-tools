@@ -169,6 +169,11 @@ progress (see Open items).
   opportunity and note each, on Lewis's instruction; backup in manifests/.
   Expected IQ Boost 2.0 list (computed from live data): DuPont Household,
   Jones, Myles, Poulin, Quentin. 18 Individual households in FSE now.
+  Pair-completion pass (same day): every off-list household now holds BOTH an
+  RRSP and a TFSA on the household (Roberts, both Smith Households, Smith
+  Celine and Pete got the missing half). IQ Boost 2.0 confirmed the five
+  in the UI. tenant_guard FSE marker moved from "Cameron" (deleted orphan)
+  to "Cameron Family".
   Cameron baseline in manifests/ (unchanged after seed). Luke Tremblay
   (Margaret's household) may collide with the transcript's Luc Tremblay.
   Section 5 not started. Never refresh-story.py this story: dates are

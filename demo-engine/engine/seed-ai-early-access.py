@@ -83,15 +83,23 @@ BALANCES = [
     ("Harris", 210000, 48000),  # FirstName "Household", LastName "Harris"
     ("Hartfield Family", 385000, 92000),
     ("Lewis Household", 65000, 22000),
-    ("Roberts Household", 140000, None),
+    ("Roberts Household", 140000, 36000),
     ("Robertson Household", 96000, 31000),
     ("Rogers Household", 520000, 95000),
-    ("Smith Household#1", None, 38000),
-    ("Smith Household#2", 72000, None),
+    ("Smith Household#1", 118000, 38000),
+    ("Smith Household#2", 72000, 27000),
+    # RSP sits on member Jessica (250k, cast data); IQ Boost missed member values
+    # once, so the household gets its own TFSA + spousal RSP (no double count).
+    ("Smith, Celine and Pete", None, 71000),
     ("Thomas Household", 260000, 60000),
     ("Vincent  Household", 180000, 54000),
     ("Tremblay", 310000, 88000),  # Margaret Tremblay (FirstName Margaret)
 ]
+# Every household OFF the list holds BOTH an RRSP and a TFSA: IQ Boost 2.0 reads the
+# demo question as "missing both" on one run and "missing either" on the next
+# (validated 2026-11-16), and full pairs make both readings return the same five.
+SPOUSAL_RSP = "Udf/$TYPEID(436)"
+SPOUSAL = {"Smith, Celine and Pete": 60000}
 FIRST_NAME = {"Tremblay": "Margaret", "Harris": "Household"}  # disambiguate by FirstName
 STAY_ON_LIST =["Jones Family", "Myles, Rick and Melissa", "Poulin, Jennifer and Wil", "Quentin Household"]
 
@@ -184,7 +192,7 @@ def flat(v):
 
 
 def resolve_balance_targets() -> list:
-    rows = read_entries({"Type": {"$EQ": "Individual"}}, ["FirstName", "LastName", RSP, TFSA])
+    rows = read_entries({"Type": {"$EQ": "Individual"}}, ["FirstName", "LastName", RSP, TFSA, SPOUSAL_RSP])
     by_last = {}
     for r in sorted(rows, key=lambda r: r["Key"]):
         by_last.setdefault(r.get("LastName") or "", []).append(r)
@@ -230,8 +238,7 @@ def dry_run() -> None:
     print("\nBalances (household -> RSP / TFSA, current values in brackets):")
     for name, row, rsp, tfsa in resolve_balance_targets():
         print(f"  {name:22} {rsp} / {tfsa}   [{flat(row.get(RSP))} / {flat(row.get(TFSA))}]")
-    print("\nExpected IQ Boost 2.0 list: Gail + " + ", ".join(STAY_ON_LIST) +
-          " + Bill Graham, John Smith, Jameson Thomas, Lou Cameron (junk, not deleted)")
+    print("\nExpected IQ Boost 2.0 list: DuPont Household + " + ", ".join(STAY_ON_LIST))
     check_display_name()
 
 
@@ -261,8 +268,10 @@ def apply() -> None:
             new[RSP] = rsp
         if tfsa is not None:
             new[TFSA] = tfsa
+        if name in SPOUSAL:
+            new[SPOUSAL_RSP] = SPOUSAL[name]
         m.setdefault("modified", []).append({"key": row["Key"], "label": name,
-                                             "prior": {RSP: flat(row.get(RSP)), TFSA: flat(row.get(TFSA))},
+                                             "prior": {k: flat(row.get(k)) for k in new},
                                              "new": new})
         save(m)
         res = call("Update", {"AbEntry": {"Data": dict({"Key": row["Key"]}, **new)}, "Compatibility": COMPAT})

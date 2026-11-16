@@ -196,7 +196,10 @@ Works:
   First/Last name: the UI shows them as a household, not a contact (Lewis,
   2026-11-16). On a Contact, `CompanyName` is the parent's name; put the
   employer in `Udf/$TYPEID(121)` ("Employer"). To keep a household off the
-  list, give it a balance or make it Company-typed. The answer carries an on-screen caveat that it shows
+  list, give it BOTH an RRSP and a TFSA on the HOUSEHOLD record, or make it
+  Company-typed. The same question was read as "missing both" on one run
+  and "missing either" on the next, and one run ignored a member-level RSP
+  (2026-11-16). Full household-level pairs make every reading agree. The answer carries an on-screen caveat that it shows
   missing records, not confirmed absence (DataHub Investments not installed).
 - **Appointment read by attendee** (`AbEntries` in SearchQuery) returns an
   error; find appointments by Key from the manifest.
