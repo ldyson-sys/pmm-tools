@@ -41,11 +41,11 @@ def monthly_newsletter_job():
 def main():
     scheduler = BlockingScheduler(timezone="UTC")
 
-    # Daily poll — business days at 15:00 UTC (08:00 PDT / 07:00 PST).
+    # Daily poll — Mon-Fri 05:17 UTC (previous evening Pacific).
     # Mirrors .github/workflows/daily-poll.yml (the production path).
     scheduler.add_job(
         daily_poll_job,
-        trigger=CronTrigger(day_of_week="mon-fri", hour=15, minute=0),
+        trigger=CronTrigger(day_of_week="mon-fri", hour=5, minute=17),
         id="daily_poll",
         name="Daily changedetection.io poll",
         misfire_grace_time=3600,

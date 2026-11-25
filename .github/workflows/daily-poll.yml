@@ -2,17 +2,18 @@ name: Daily Competitive Poll
 
 on:
   schedule:
-    # Business days only, at 15:00 UTC. GitHub cron ignores DST, so this
-    # lands at 08:00 Pacific during PDT (~Mar–Nov) and 07:00 during PST —
-    # biased early (like the newsletter cron) so it's a morning alert
-    # year-round and absorbs GitHub's usual 10–60 min cron delay.
-    # 1-5 = Mon–Fri; 15:00 UTC is the same weekday in Pacific. No weekend
-    # alerts (Saturday/Sunday mornings are skipped).
-    # 08:00 runs BEFORE the day's cd.io crawl (~09:00–15:00 Pacific), so each
-    # morning's alert covers the PRIOR day's detections. The job uses a 76h
-    # lookback to bridge the weekend gap: Friday's crawl is alerted Monday
-    # 08:00. Re-fetched changes already in Notion are skipped by dedup.
-    - cron: "0 15 * * 1-5"
+    # Fires 05:17 UTC Mon-Fri = 21:17 PST / 22:17 PDT the previous evening.
+    # Why so early: GitHub queues scheduled runs, and by Nov 2026 the old
+    # 15:00 UTC slot was starting 6-9h late (alerts landed 12:40-6pm Pacific,
+    # 3:40-9pm Eastern). Firing overnight means even a 9h lag lands ~6am
+    # Pacific / 9am Eastern; with no lag the alert is waiting in Teams when
+    # people start. Minute 17 avoids the top-of-hour queue spike GitHub warns
+    # about.
+    # The run now comes AFTER the day's cd.io crawl (~09:00-15:00 Pacific), so
+    # each alert covers that same Pacific day. Mon-Fri UTC = Sun-Thu evening
+    # Pacific: Friday's crawl is alerted in the Sunday-night/Monday run, and
+    # the 76h lookback covers it. Overlap is skipped by Notion dedup.
+    - cron: "17 5 * * 1-5"
   workflow_dispatch: # allow manual trigger from GitHub Actions UI
 
 jobs:

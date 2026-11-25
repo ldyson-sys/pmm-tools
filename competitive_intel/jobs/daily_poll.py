@@ -3,11 +3,12 @@ Daily poll job — collects new competitive changes from changedetection.io, log
 them to Notion, and immediately scores each one.  High-score changes
 (>= threshold) also get an AI summary and a Teams alert.
 
-Schedule: business days at 15:00 UTC (configured in GitHub Actions /
-scheduler.py), which lands at 08:00 Pacific (PDT) / 07:00 (PST). No weekend
-alerts. This runs before the day's cd.io crawl, so each morning's alert covers
-the prior day's detections; the 76h lookback bridges the weekend so Friday's
-crawl is alerted Monday morning.
+Schedule: Mon-Fri at 05:17 UTC (configured in GitHub Actions /
+scheduler.py), i.e. the previous evening Pacific, so the alert is in Teams
+before the East Coast starts even when GitHub delays the run by hours. This
+runs after the day's cd.io crawl, so each alert covers that Pacific day's
+detections; the 76h lookback bridges the weekend so Friday's crawl is alerted
+in the Sunday-night (Pacific) / Monday-morning (Eastern) run.
 
 Teams alerts are deferred until every change is logged, scored, and summarised,
 then grouped by underlying insight so one announcement spread across several of

@@ -6,7 +6,7 @@ name: Pipeline Health Check
 # stops working, and stays silent otherwise.
 on:
   schedule:
-    # 16:00 UTC daily — an hour after the weekday poll, and every day so a
+    # 16:00 UTC daily, after the weekday poll (05:17 UTC), and every day so a
     # weekend breakage is caught rather than waiting until Monday.
     - cron: "0 16 * * *"
   workflow_dispatch:
