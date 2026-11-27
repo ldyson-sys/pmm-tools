@@ -1,0 +1,17 @@
+# One file per demo environment. Adding an environment = one file + one PAT.
+# This repo is public: first names only, never a token.
+slug: ae-firstname               # file name without .yaml
+display_name: Firstname's demo environment
+ae_owner: Firstname              # first name only (public repo)
+web_url: https://caw.maximizercrmlive.com/<Database>   # what the AE opens in a browser
+database: <Database>             # last part of web_url; the PAT picks it
+api_base_url: https://api.maximizer.com/octopus        # same host for every tenant so far
+pat_secret_name: MAX_PAT_AE_FIRSTNAME                  # GitHub Actions secret
+local_env_file: .env.ae-firstname                      # in demo-engine/, gitignored, holds MAXIMIZER_PAT
+# Identity check. Clones share record keys AND names, so the name fingerprint in
+# tenant_guard.py cannot tell two AE environments apart. The first cast-sync
+# writes one marker record (key CAST-ENV-<slug>); every later run refuses to
+# write unless it finds its own marker and no other environment's.
+marker_key: CAST-ENV-ae-firstname
+enabled: true
+pool_size: 5

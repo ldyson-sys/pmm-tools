@@ -1,0 +1,114 @@
+slug: martin-weeks
+cast_key: CAST-martin-weeks
+order: 2
+role: alternate
+display_name: Martin Weeks
+summary: Licensed nurse leaving his employer to go back to school. Wants $10,000 out of his Manulife group RRSP.
+transcript: rrsp_withdraw_form_weeks_martin.vtt
+meeting_day: "2026-10-29"        # until re-dated
+may_exist_in_sample_data: true   # bible says so; NOT found on FSE (probe 2026-11-25), so sync creates him there
+
+household:
+  key: CAST-hh-weeks
+  name: Weeks Household
+  entry_type: individual
+  owner: martin-weeks
+  extra_members: []
+
+entry_type: contact
+
+locked:
+  first_name: Martin
+  last_name: Weeks
+  address: {line1: 3424 Rafe Lane, city: Coffeeville, province: MS, postal: null, country: United States}
+  phone: "662-675-1807"          # as the bible (Lewis 2026-11-25: values match the bible)
+  email: martin.weeks@demo.test  # PLACEHOLDER (Lewis 2026-11-25). Bible: "existing cuvox address", but none exists
+  job_title: Licensed vocational nurse
+  employer: New World            # PLACEHOLDER (Lewis 2026-11-25). Taken from the M-10d timeline item
+  record_type: client
+  client_status: active
+  balances_absent: [tfsa]
+locked_sources: {default: T}
+
+blank_on_purpose:
+  - Kingston address
+  - 613 phone number
+  - new job title
+  - Cataraqui Valley Care Home
+  - balances
+  - Scotiabank account
+
+profile:
+  birthdate: "1991-06-09"
+  marital_status: single
+  client_since: "2021-03-15"
+  segmentation: c               # Emerging
+  source: referral
+  referred_by: A coworker
+  recreation: Beer league hockey, guitar, true crime podcasts
+  primary_advisor: b_smith
+profile_sources: {default: I}
+profile_note: |
+  Client profile. Prefers text, then cell. Best reached weekday afternoons (works nights).
+  Goals: pay down consumer debt; further education.
+  ID: copy of SIN letter on file.
+
+accounts:
+  - kind: rsp
+    balance: 25000               # PLACEHOLDER (Lewis 2026-11-25). Bible: no balance. Any number keeps him off the list
+    level: household
+    held: away
+    institution: Manulife (group RRSP)
+    lock: true
+    source: T
+    placeholder: true
+policies: []
+
+timeline:
+  - id: intro
+    type: note
+    when: "2021-03-15"
+    text: Intro call. Works shifts at a care facility. Has a group RRSP through work. Wants a plan for debt and savings.
+    source: I
+  - id: checkin-2022
+    type: call
+    when: "2022-04-12"           # bible: April 2022; day invented
+    time: "14:00"
+    duration_min: 30
+    subject: Annual check-in with Martin Weeks
+    text: Annual check-in. Budget reviewed. Credit card balance down.
+    source: I
+  - id: checkin-2024
+    type: call
+    when: "2024-05-14"           # bible: May 2024; day invented
+    time: "14:00"
+    duration_min: 30
+    subject: Annual check-in with Martin Weeks
+    text: Annual check-in. Considering going back to school.
+    source: I
+  - id: heads-up
+    type: call
+    when: M-10d
+    time: "15:00"
+    duration_min: 15
+    subject: Martin Weeks, RRSP withdrawal
+    text: Leaving New World, going back to school, wants to withdraw from his Manulife group RRSP.
+    source: S
+    optional: true
+  - id: meeting
+    type: appointment
+    when: M
+    time: "13:00"                # invented
+    duration_min: 80
+    subject: Meeting with Martin Weeks
+    location: In person
+    source: T
+
+after_state:
+  see: stories/ai-early-access.md section 5a
+
+do_not_seed: [client number 7302-118845, Kingston address, Scotiabank account]
+
+open_questions:
+  - Replace the three placeholders (email, employer, RSP balance) when you have real values.
+  - Seed the optional M-10d call?

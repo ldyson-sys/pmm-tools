@@ -1,0 +1,44 @@
+slug: priya-nair
+cast_key: CAST-priya-nair
+order: 8
+role: contact
+display_name: Priya Nair
+summary: Cross-border tax accountant named in two transcripts. Professional contact, not a client.
+transcript: null
+meeting_day: null
+may_exist_in_sample_data: false
+
+household:
+  key: CAST-co-nair
+  name: Nair Cross-Border Tax
+  entry_type: company            # Company-typed, so IQ Boost 2.0 cannot list her
+  owner: priya-nair
+  extra_members: []
+
+entry_type: contact
+
+locked:
+  first_name: Priya
+  last_name: Nair
+  job_title: Cross-border tax accountant, CPA
+  record_type: other_professional
+  balances_absent: []
+locked_sources: {default: T}
+
+blank_on_purpose: []
+
+profile:
+  phone: "403-555-0166"
+  email: priya@nairxbtax.ca
+  employer: Nair Cross-Border Tax
+  category: partner              # centre of influence / professional referral (Category option 11)
+profile_sources: {default: I}
+profile_note: |
+  Handles Canada and US filers. Our go-to for clients with US accounts or US citizenship.
+
+accounts: []
+policies: []
+timeline: []
+after_state: {}
+do_not_seed: []
+open_questions: []

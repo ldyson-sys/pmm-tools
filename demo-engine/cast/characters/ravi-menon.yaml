@@ -1,0 +1,74 @@
+slug: ravi-menon
+cast_key: CAST-ravi-menon
+order: 16
+role: pool
+pool_slot: "05"
+client_mailbox: from_config      # <First><Last>@<client_email_domain>, built by cast_lib.client_mailbox
+display_name: Ravi Menon
+summary: Outlook loop pool, slot 05. Emails a new address and phone (scenario 1), then asks to open an RRSP (scenario 2).
+transcript: null
+meeting_day: null
+may_exist_in_sample_data: false
+
+household:
+  key: CAST-hh-menon
+  name: Menon Household
+  entry_type: individual
+  owner: ravi-menon
+  extra_members:
+    - {first_name: Anita, last_name: Menon, relationship: spouse, job_title: "Nurse practitioner", source: I}
+
+entry_type: contact
+
+locked:
+  first_name: Ravi
+  last_name: Menon
+  address: {line1: "2850 West 4th Avenue", city: Vancouver, province: BC, postal: V6K 1R2, country: Canada}
+  phone: "604-555-0169"
+  record_type: client
+  client_status: active
+  balances_absent: [rsp, rsp_spousal]   # scenario 2 opens the first RRSP
+locked_sources: {default: I}
+
+blank_on_purpose: [Squamish address, 604-555-0197, any RRSP]
+
+profile:
+  job_title: Civil engineer
+  marital_status: married
+  spouse_name: Anita Menon
+  client_since: "2017-06-14"
+  recreation: Mountain biking. The move is to be closer to the trails
+  primary_advisor: b_smith
+profile_sources: {default: I}
+profile_note: null
+
+accounts:
+  - {kind: tfsa, balance: 36200, level: household, held: advisor, lock: true, source: I}
+  - {kind: tfsa, balance: 36200, level: person, held: advisor, lock: true, source: I}
+policies: []
+
+timeline:
+  - id: onboarding
+    type: note
+    when: "2017-06-14"
+    text: Onboarding. TFSA opened for Ravi.
+    source: I
+  - id: annual-review
+    type: note
+    series: {first: "2018-06-14", last: "2025-06-14", every_years: 1}
+    text: Annual review with Ravi and Anita. TFSA contributions on track.
+    source: I
+  - id: last-review
+    type: note
+    when: R-300d
+    text: Annual review with Ravi and Anita. TFSA on track. No changes.
+    source: I
+
+after_state:
+  address: {line1: "38145 Cleveland Avenue", city: Squamish, province: BC, postal: V8B 0A1}
+  phone: "604-555-0197"
+  rrsp: opened in scenario 2
+
+do_not_seed: ["38145 Cleveland Avenue", "604-555-0197"]
+open_questions:
+  - Holds a TFSA and no RRSP, so appears if IQ Boost reads the question as "missing either".

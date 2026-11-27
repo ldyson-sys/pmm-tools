@@ -1,0 +1,11 @@
+slug: ae-luis
+display_name: Luis's demo environment
+ae_owner: Luis
+web_url: https://caw.maximizercrmlive.com/MaximizerFSELM
+database: MaximizerFSELM
+api_base_url: https://api.maximizer.com/octopus
+pat_secret_name: MAX_PAT_AE_LUIS
+local_env_file: .env.ae-luis
+marker_key: CAST-ENV-ae-luis
+enabled: true
+pool_size: 5

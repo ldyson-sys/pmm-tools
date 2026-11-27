@@ -1,0 +1,93 @@
+slug: rennie-chung
+cast_key: CAST-rennie-chung
+order: 3
+role: alternate
+display_name: Rennie Chung
+summary: His mother, a long-time client, has died. He claims on her Canada Life policy. Bereavement meeting; insurance practices only, never an opener.
+transcript: canada_life_claimants_statement_chung_rennie.vtt
+meeting_day: "2026-10-27"        # Tue. Lewis 2026-11-25: a weekday the same week as Martin. Fits the transcript (death Oct 9, forms by Nov 2)
+may_exist_in_sample_data: true   # NOT found on FSE (probe 2026-11-25)
+
+household:
+  key: CAST-hh-chung-rennie
+  name: Chung Household
+  entry_type: individual
+  owner: rennie-chung
+  extra_members: []
+
+entry_type: contact
+
+locked:
+  first_name: Rennie             # no middle name
+  last_name: Chung
+  address: {line1: 888 East Candlestick Drive, city: Irving, province: TX, postal: "874551", country: United States}
+  phone: null                    # bible: keep existing, or blank. None exists, so blank.
+  email: chung@sunriseadventures.com
+  record_type: client
+  client_status: active
+  family_and_relatives: Son of Margaret Chung
+  balances_absent: []
+locked_sources: {default: T, postal: T}   # postal is invalid on purpose: the meeting corrects it
+
+blank_on_purpose:
+  - birthdate
+  - 604 phone number
+  - zip 75038
+  - passport
+  - RBC account
+
+profile:
+  job_title: Owner
+  employer: Sunrise Adventures   # T: "I just run a travel company"
+  client_since: "2012-09-14"
+  segmentation: b               # Core
+  source: referral
+  referred_by: His mother, Margaret Chung
+  recreation: Photography, road cycling
+  primary_advisor: b_smith
+profile_sources: {default: I, employer: T}
+profile_note: |
+  Client profile. Prefers email (travels often).
+  ID: SIN on file.
+
+accounts:
+  - kind: rsp
+    balance: 64300               # Lewis 2026-11-25: keep
+    level: household
+    held: advisor
+    lock: true
+    source: L
+policies: []
+
+timeline:
+  - id: opened
+    type: note
+    when: "2012-09-14"
+    text: Opened RRSP. Introduced by his mother, Margaret Chung.
+    source: I
+  - id: receipt-2024
+    type: note
+    when: "2024-02-20"
+    text: Sent RRSP contribution receipt.
+    note: Bible says "Email note"; held as a note.
+    source: I
+  - id: receipt-2025
+    type: note
+    when: "2025-02-20"
+    text: Sent RRSP contribution receipt.
+    source: I
+  - id: meeting
+    type: appointment
+    when: M
+    time: "11:00"                # invented
+    duration_min: 30
+    subject: Meeting with Rennie Chung
+    source: T
+
+after_state:
+  see: stories/ai-early-access.md section 5b
+
+do_not_seed: [Wai-Kit (middle name), date of birth, passport number, Kingsway Memorial Chapel, Denise Holloway]
+
+open_questions:
+  - Rennie holds an RRSP but no TFSA, so he appears if IQ Boost reads the question as "missing either".

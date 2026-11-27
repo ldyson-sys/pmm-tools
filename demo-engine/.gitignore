@@ -1,3 +1,9 @@
 manifests/
 .env
 __pycache__/
+# Demo cast (2026-11-25). The parent repo is public, so anything holding a PAT,
+# a tenant mailbox address or run output stays local.
+.env.*
+!.env.example
+exports/
+reports/

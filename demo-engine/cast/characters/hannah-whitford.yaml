@@ -1,0 +1,73 @@
+slug: hannah-whitford
+cast_key: CAST-hannah-whitford
+order: 10
+role: list
+display_name: Hannah Whitford
+summary: Fills out the IQ Boost 2.0 list. Saving for a condo, paid off student loans in 2025.
+transcript: null
+meeting_day: null
+may_exist_in_sample_data: false
+
+household:
+  key: CAST-hh-whitford
+  name: Whitford Household
+  entry_type: individual
+  owner: hannah-whitford
+  extra_members: []
+
+entry_type: contact
+
+locked:
+  first_name: Hannah
+  last_name: Whitford
+  email: hannah.whitford@brightsmiledental.ca
+  record_type: client
+  client_status: active
+  balances_absent: [rsp, rsp_spousal, tfsa]
+locked_sources: {default: I}
+
+blank_on_purpose: []
+
+profile:
+  birthdate: "1997-08-30"
+  address: {line1: "9 - 10520 82 Avenue NW", city: Edmonton, province: AB, postal: T6E 2A4, country: Canada}
+  phone: "780-555-0127"
+  job_title: Registered dental hygienist
+  employer: Bright Smile Dental
+  marital_status: single
+  family_and_relatives: Rents with a roommate
+  client_since: "2025-09-09"
+  source: null                   # "Website enquiry": no matching option
+  recreation: Spin classes, travel, baking
+  primary_advisor: b_smith
+profile_sources: {default: I}
+profile_note: |
+  Client profile. Saving for a condo. Paid off student loans in 2025.
+
+accounts:
+  - {kind: savings, balance: 9500, level: household, held: advisor, note: non-registered high-interest savings, lock: true, source: I}
+policies: []
+
+timeline:
+  - id: intro
+    type: call
+    when: "2025-09-09"
+    time: "17:30"
+    duration_min: 30
+    subject: Intro call with Hannah Whitford
+    text: Intro call. Saving for a condo. Student loans paid off this year.
+    source: I
+  - id: account-opened
+    type: note
+    when: "2025-10-07"
+    text: High-interest savings account opened.
+    source: I
+  - id: fhsa-task
+    type: task
+    when: R+14d
+    text: Review first-home savings options with Hannah
+    source: I
+
+after_state: {}
+do_not_seed: []
+open_questions: []

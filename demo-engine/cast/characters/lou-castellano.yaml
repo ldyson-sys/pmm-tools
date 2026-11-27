@@ -1,0 +1,100 @@
+slug: lou-castellano
+cast_key: CAST-lou-castellano
+order: 12
+role: pool
+pool_slot: "01"
+client_mailbox: from_config      # <First><Last>@<client_email_domain>, built by cast_lib.client_mailbox
+display_name: Lou Castellano
+summary: Outlook loop pool, slot 01. Emails a new address and phone (scenario 1), then asks to open an RRSP (scenario 2).
+transcript: null                 # after state comes from Jin's recorded Outlook videos
+meeting_day: null
+may_exist_in_sample_data: false
+
+household:
+  key: CAST-hh-castellano
+  name: Castellano Household
+  entry_type: individual
+  owner: lou-castellano
+  extra_members:
+    - {first_name: Teresa, last_name: Castellano, relationship: spouse, birthdate: "1981-03-03", job_title: Dental office manager, tfsa: 15100, source: I}
+    - {first_name: Marco, last_name: Castellano, relationship: son, age: 14, source: I}
+    - {first_name: Sofia, last_name: Castellano, relationship: daughter, age: 11, source: I}
+
+entry_type: contact
+
+locked:
+  first_name: Louis
+  preferred_name: Lou
+  last_name: Castellano
+  address: {line1: "2208 - 4688 Kingsway", city: Burnaby, province: BC, postal: V5H 4L4, country: Canada}
+  phone: "604-555-0134"
+  record_type: client
+  client_status: active
+  balances_absent: [rsp, rsp_spousal]   # scenario 2 opens his first RRSP
+locked_sources: {default: I}
+
+blank_on_purpose: [Port Moody address, 604-601-8002, any RRSP]
+
+profile:
+  birthdate: "1979-07-22"
+  job_title: Senior HVAC technician
+  employer: Coastline Mechanical Ltd.
+  marital_status: married
+  spouse_name: Teresa Castellano
+  children_names: Marco (14), Sofia (11)
+  client_since: "2018-04-17"
+  source: referral
+  referred_by: His brother-in-law
+  segmentation: b               # Core
+  recreation: Coaches Marco's soccer team, Canucks season tickets with friends, Sunday family dinners
+  life_insurance: yes
+  primary_advisor: b_smith
+profile_sources: {default: I}
+profile_note: |
+  Client profile. Prefers email, then cell after 4 p.m. (on job sites during the day).
+  Risk profile: balanced.
+  Goals: a bigger home with a yard; start retirement saving properly now the RESP is on track.
+
+accounts:
+  - {kind: tfsa, balance: 38500, level: household, held: advisor, note: Lou $23,400 + Teresa $15,100, lock: true, source: I}
+  - {kind: tfsa, balance: 23400, level: person, held: advisor, lock: true, source: I}
+  - {kind: resp, balance: 38700, level: household, held: advisor, note: joint RESP for Marco and Sofia, lock: true, source: I}
+policies:
+  - {carrier: null, type: term life, term_years: 20, amount: 500000, issued: 2019, beneficiary: Teresa Castellano, source: I,
+     held_as: life_insurance flag + a 2019 note}
+
+timeline:
+  - id: onboarding
+    type: note
+    when: "2018-04-17"
+    text: Onboarding. Referred by his brother-in-law. TFSA opened for Lou.
+    source: I
+  - id: term-life
+    type: note
+    when: "2019-05-08"
+    text: "Term life placed on Lou, $500,000, 20-year term. Beneficiary Teresa."
+    source: I
+  - id: resp
+    type: note
+    when: "2019-09-04"
+    text: Joint RESP opened for Marco and Sofia.
+    source: I
+  - id: spring-review
+    type: note
+    series: {first: "2019-04-16", last: "2025-04-16", every_years: 1}
+    text: Annual review with Lou and Teresa. TFSA and RESP contributions on track.
+    source: I
+  - id: last-review
+    type: note
+    when: R-300d
+    text: Talked about moving east of Burnaby for more space. Will revisit retirement savings once they have bought.
+    source: I
+
+after_state:
+  address: {line1: 414 St Johns St, city: Port Moody, province: BC, postal: V3H 2B1}   # Jin's video
+  phone: "604-601-8002"          # Jin's video
+  rrsp: opened in scenario 2
+
+do_not_seed: [Port Moody address, 604-601-8002]
+open_questions:
+  - Lou holds a TFSA and no RRSP, so he appears if IQ Boost reads the question as "missing either". Same for every pool client.

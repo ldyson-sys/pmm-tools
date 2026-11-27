@@ -1,0 +1,66 @@
+# Character template. Copy to <slug>.yaml. Field names are the logical names in
+# cast/fields.yaml. Source tags: T = transcript, S = story spec, I = invented,
+# L = Lewis decided. Every invented value must be tagged I.
+
+slug: first-last                 # file name without .yaml
+cast_key: CAST-first-last        # written to config.cast_key_field; sync and reset match on it only
+order: 99                        # position in CAST.md
+role: hero                       # hero | alternate | list | pool | contact | household-member
+display_name: First Last
+summary: One line on what this character does in the demos.
+transcript: null                 # .vtt file name, if any
+meeting_day: null                # M, "YYYY-MM-DD". Required if any timeline item uses M.
+may_exist_in_sample_data: false  # true = sync adopts a matching record and adds the key, never a second copy
+
+# Where the person sits. Exactly one character file owns each household.
+household:
+  key: CAST-hh-last              # owner file only
+  name: Last Household           # owner file only
+  entry_type: individual         # individual = IQ Boost 2.0 sees it; company = invisible to it
+  owner: first-last              # slug of the file that owns this household
+  extra_members: []              # people who are not characters: [{first_name, last_name, relationship, birthdate?, source}]
+
+# The person record.
+entry_type: contact              # contact (under the household) | individual | company
+
+# Before state. Written by sync and by every reset. Never "improve" these.
+locked:
+  first_name: First
+  last_name: Last
+  address: {line1: null, city: null, province: null, postal: null, country: null}
+  phone: null
+  email: null                    # pool clients: leave out, client_mailbox is built from config
+  job_title: null
+  employer: null
+  record_type: client
+  balances_absent: []            # balance fields that must stay empty, e.g. [rsp] for pool clients
+locked_sources: {default: T}
+
+# Fields the meeting or email fills in. Sync clears them if set, never fills them.
+blank_on_purpose: []             # logical field names, or free text for things with no field
+
+# Flavour. Written by sync, not by reset.
+profile: {}
+profile_sources: {default: I}
+profile_note: null               # text for a "Client profile" note: flavour with no tenant field
+
+# Balance-sheet values. level: household | person. lock: true = reset restores it.
+accounts: []                     # [{kind: tfsa, balance: 0, level: household, held: advisor|away, institution, lock, source}]
+policies: []                     # held as flags + a note (Accounts module has no API)
+
+# Timeline. when: "YYYY-MM-DD" (fixed), "M-21d", "M", "R+14d" (R = day last synced).
+# series: one item per year from first to last.
+timeline: []                     # [{id, type: note|call|appointment|task|opportunity, when, time, duration_min, subject, text, source, optional}]
+
+# Verification only. Never written.
+after_state: {}
+
+# Names and values that must never appear on this character.
+do_not_seed: []
+
+# Values the bible leaves to Lewis. Sync refuses to write the field while open.
+open_questions: []
+
+# Pool clients only.
+pool_slot: null                  # "01".."05"
+client_mailbox: from_config      # <First><Last>@<client_email_domain>, built by cast_lib.client_mailbox

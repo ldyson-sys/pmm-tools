@@ -1,0 +1,74 @@
+slug: nadia-haddad
+cast_key: CAST-nadia-haddad
+order: 13
+role: pool
+pool_slot: "02"
+client_mailbox: from_config      # <First><Last>@<client_email_domain>, built by cast_lib.client_mailbox
+display_name: Nadia Haddad
+summary: Outlook loop pool, slot 02. Emails a new address and phone (scenario 1), then asks to open an RRSP (scenario 2).
+transcript: null
+meeting_day: null
+may_exist_in_sample_data: false
+
+household:
+  key: CAST-hh-haddad
+  name: Haddad Household
+  entry_type: individual
+  owner: nadia-haddad
+  extra_members:
+    - {first_name: Sami, last_name: Haddad, relationship: spouse, job_title: "Software tester", source: I}
+
+entry_type: contact
+
+locked:
+  first_name: Nadia
+  last_name: Haddad
+  address: {line1: "1507 - 3093 Windsor Gate", city: Coquitlam, province: BC, postal: V3B 0J3, country: Canada}
+  phone: "604-555-0145"
+  record_type: client
+  client_status: active
+  balances_absent: [rsp, rsp_spousal]   # scenario 2 opens the first RRSP
+locked_sources: {default: I}
+
+blank_on_purpose: [North Vancouver address, 604-555-0186, any RRSP]
+
+profile:
+  job_title: Pharmacist
+  marital_status: married
+  spouse_name: Sami Haddad
+  client_since: "2020-03-10"
+  recreation: Runs half marathons
+  primary_advisor: b_smith
+profile_sources: {default: I}
+profile_note: null
+
+accounts:
+  - {kind: tfsa, balance: 31800, level: household, held: advisor, lock: true, source: I}
+  - {kind: tfsa, balance: 31800, level: person, held: advisor, lock: true, source: I}
+policies: []
+
+timeline:
+  - id: onboarding
+    type: note
+    when: "2020-03-10"
+    text: Onboarding. TFSA opened for Nadia.
+    source: I
+  - id: annual-review
+    type: note
+    series: {first: "2021-03-10", last: "2025-03-10", every_years: 1}
+    text: Annual review with Nadia and Sami. TFSA contributions on track.
+    source: I
+  - id: last-review
+    type: note
+    when: R-300d
+    text: Annual review with Nadia and Sami. TFSA on track. No changes.
+    source: I
+
+after_state:
+  address: {line1: "212 West 4th Street", city: North Vancouver, province: BC, postal: V7M 1H7}
+  phone: "604-555-0186"
+  rrsp: opened in scenario 2
+
+do_not_seed: ["212 West 4th Street", "604-555-0186"]
+open_questions:
+  - Holds a TFSA and no RRSP, so appears if IQ Boost reads the question as "missing either".

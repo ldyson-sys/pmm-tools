@@ -1,0 +1,103 @@
+# Demo cast config. One place for values every character file shares.
+# Spec: docs brief v3.1 (2026-11-25) and cast/CAST.md.
+
+client_email_domain: demo.maximizer.com   # IT, 2026-11-26. Change here, then run cast-sync --apply
+# Local part of each pool client's shared mailbox. IT's format is FirstLast
+# (LouCastellano@demo.maximizer.com). {First}/{Last} keep the capitals.
+client_mailbox_pattern: "{First}{Last}"
+# While PENDING_IT, cast-sync refuses to write pool client emails anywhere except
+# the environment named in stand_in.env (phase 4 acceptance test).
+stand_in:
+  env: null            # e.g. fse; set during phase 4
+  # The stand-in address lives in that environment's manifest, never here
+  # (this repo is public).
+
+# Field that holds the stable CAST- key on every cast record.
+# Probe 2026-11-25 (FSE, read-only): "Identification" in the Address Book is the
+# record Key itself, not a writable text field, so it cannot hold CAST-<slug>.
+# Decided (Lewis, 2026-11-25): Mail ID, a KYC text UDF. It shows on the KYC tab
+# under Primary Applicant, which demos rarely open. If an admin later adds a
+# hidden "Demo cast key" UDF, change this line and run cast-sync --apply.
+cast_key_field: "Udf/$TYPEID(922)"   # WM_KYC etc.\Primary Applicant\Mail ID (text)
+
+# Environment marker (2026-11-25). The AE environments are clones that share
+# record keys and names, so a token saved in the wrong .env file would write to
+# the wrong AE's book with no error. The first sync writes CAST-ENV-<slug> into
+# this field on the DuPont household; every later run refuses to write unless
+# it finds its own marker and no other environment's.
+marker_field: "Udf/$TYPEID(923)"     # WM_KYC etc.\Primary Applicant\Box (text)
+
+# Owner for tasks, opportunities, call logs (CLAUDE.md rule 10).
+owner_user: MASTER                   # displays "Barb Smith"
+primary_advisor_option: "3"          # Udf/$TYPEID(437) = B. Smith
+
+# IQ Boost 2.0 list check (brief section 6).
+iq_boost_list:
+  question: "Which of my clients do not have an RRSP or a TFSA yet?"
+  expected: [gail-dupont, tomas-lindqvist, hannah-whitford, deborah-kincaid]
+  never: [margaret-chung]
+  # IQ Boost has read this question as "has neither" on one run and "is missing
+  # either" on another (CLAUDE.md, 2026-11-16). The check computes BOTH readings
+  # and flags anyone who appears only under "missing either" (Lewis, 2026-11-25).
+  report_both_readings: true
+
+# Records outside the cast that the list needs changed (Lewis approved
+# 2026-11-25). Each gets BOTH an RRSP and a TFSA on the household so it drops off
+# under either reading. Prior values go in the manifest so they can be restored.
+# These records never get a CAST- key; they are touched only by this block.
+list_shaping:
+  approved_by: Lewis Dyson
+  approved_on: 2026-11-25
+  households:
+    - name: Jones Family
+      add: {rsp: 52000, tfsa: 24000}          # [I]
+    - name: "Myles, Rick and Melissa"
+      add: {rsp: 87000, tfsa: 31000}          # [I]
+    - name: "Poulin, Jennifer and Wil"
+      add: {rsp: 143000, tfsa: 46000}         # [I]
+    - name: Quentin Household
+      add: {rsp: 64000, tfsa: 19000}          # [I]
+
+  # AE environments (Lewis, 2026-11-25, option A). Their books are an older FSE
+  # copy (69 Individual households, no balances), so 67 would be on the list.
+  # On first sync, every Individual-typed household that is not a cast household
+  # gets BOTH an RRSP and a TFSA on the household record. Amounts [I] are drawn
+  # deterministically from the household key (same value in every environment,
+  # stable across runs), $20,000 to $180,000 RRSP and $8,000 to $60,000 TFSA.
+  # Prior values (all empty today) go in manifests/<env>/cast.json for restore.
+  ae_environments:
+    applies_to: [ae-victoria, ae-daniel, ae-spencer, ae-luis, iq-boost-2-demo]
+    mode: pair_every_non_cast_individual_household
+    skip: [Cameron household records]   # bible: never modify the Cameron household
+
+# Non-cast records Lewis approved for deletion on the FIRST sync of each AE
+# environment (2026-11-25). Matched by record key, which is identical across the
+# AE clones and FSE's backup in manifests/leftover-records-backup-2026-11-16.json.
+# Before deleting: confirm name + type, back the record up into the environment's
+# manifest, and refuse if anything (note, opportunity, task, appointment) is
+# attached. Checked in ae-daniel 2026-11-25: nothing attached to old Gail.
+first_sync_deletions:
+  applies_to: [ae-victoria, ae-daniel, ae-spencer, ae-luis, iq-boost-2-demo]
+  records:
+    - {name: Gail DuPont, type: Individual, why: "bare-Individual Gail Lewis rejected on 2026-11-16; replaced by DuPont Household + Gail as a Contact"}
+    - {name: Bill Graham, type: Individual, key: from_backup, why: wizard-test orphan, deleted from FSE 2026-11-16}
+    - {name: John Smith, type: Individual, key: from_backup, why: wizard-test orphan, deleted from FSE 2026-11-16}
+    - {name: Jameson Thomas, type: Individual, key: from_backup, why: wizard-test orphan, deleted from FSE 2026-11-16}
+  # Lou Cameron (loose Individual) is not in the AE books (checked 2026-11-25).
+
+# Names and values that must never be seeded, in any environment.
+do_not_seed:
+  - Luc Tremblay
+  - Anne DuPont
+  - Michael Reyes        # the advisor in the transcripts, never a client
+  - Denise Holloway
+  - Karen
+  - Kingsway Memorial Chapel
+
+# Rules from the cast bible that sync enforces.
+rules:
+  no_government_id_numbers: true   # notes may say "ID on file", never a number
+  no_health_details: true
+  new_phone_range: "555-01xx"
+  cameron_household: do_not_touch
+  address_book_77_cast: do_not_touch   # except list_shaping above

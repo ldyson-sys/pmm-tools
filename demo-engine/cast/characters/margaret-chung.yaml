@@ -1,0 +1,83 @@
+slug: margaret-chung
+cast_key: CAST-margaret-chung
+order: 4
+role: contact
+display_name: Margaret Chung
+summary: Deceased long-time client behind Rennie's insurance claim. Must never appear on the IQ Boost 2.0 list.
+transcript: canada_life_claimants_statement_chung_rennie.vtt
+meeting_day: null
+may_exist_in_sample_data: false
+
+household:
+  key: CAST-hh-chung-margaret
+  name: Estate of Margaret Chung      # [I] label for the Company-typed household
+  entry_type: company            # Company-typed, so IQ Boost 2.0 cannot list her
+  owner: margaret-chung
+  extra_members: []
+
+entry_type: contact
+
+locked:
+  first_name: Margaret
+  middle_name: Mei-Ling
+  last_name: Chung
+  birthdate: "1948-05-02"
+  job_title: Retired teacher
+  record_type: client
+  client_status: deceased        # Udf $TYPEID(653) option 4, found 2026-11-25. Date of death blank.
+  life_insurance: yes
+  family_and_relatives: Son, Rennie Chung (beneficiary)
+  balances_absent: []
+locked_sources: {default: T}
+
+blank_on_purpose:
+  - date of death
+  - cause of death or any health detail
+  - hospital
+
+profile:
+  address: {line1: 3150 West 33rd Avenue, city: Vancouver, province: BC, postal: V6N 2G7, country: Canada}
+  client_since: "2009-01-01"     # bible: 2009; day invented
+  segmentation: b               # Core, long-standing
+  recreation: Garden club, mahjong group, volunteer reading tutor
+  primary_advisor: b_smith
+profile_sources: {default: I}
+profile_note: |
+  Client profile. Prefers home phone, mornings.
+  ID: SIN on file.
+
+accounts:
+  - kind: rif
+    balance: 85000
+    level: household
+    held: advisor
+    beneficiary: Rennie Chung
+    lock: true
+    source: T
+policies:
+  - carrier: Canada Life
+    number: LF-30418827
+    type: life
+    amount: 150000
+    issued: 2009
+    beneficiary: Rennie Chung, 100 percent
+    source: T
+    held_as: life_insurance flag + a 2009 note. The policy row itself needs manual UI entry (Accounts module has no API).
+
+timeline:
+  - id: policy-placed
+    type: note
+    when: "2009-06-15"           # bible: issued 2009; day invented
+    text: "Life policy placed with Canada Life, LF-30418827, $150,000. Beneficiary Rennie Chung, 100 percent."
+    source: T
+  - id: rrif-review
+    type: note
+    series: {first: "2022-01-18", last: "2025-01-18", every_years: 1}
+    text: Annual RRIF review. Minimum withdrawal schedule confirmed. No changes.
+    source: I
+
+after_state: {}
+
+do_not_seed: [date of death, Vancouver General Hospital, any health note, any note dated after her death]
+
+open_questions: []

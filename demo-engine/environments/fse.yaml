@@ -1,0 +1,13 @@
+slug: fse
+display_name: Lewis's FSE environment
+ae_owner: Lewis
+web_url: null                         # PENDING: Lewis to confirm
+database: null                         # PENDING
+api_base_url: https://api.maximizer.com/octopus
+pat_secret_name: MAX_PAT_FSE
+local_env_file: ../.env
+marker_key: CAST-ENV-fse
+enabled: true
+pool_size: 5
+notes: Reference environment. Existing .env at the git root; ai-early-access already seeded here.
+adopt_story_manifests: [ai-early-access-manifest.json]   # Gail's first-call note and RRSP meeting already exist here

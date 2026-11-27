@@ -1,0 +1,11 @@
+slug: ae-daniel
+display_name: Daniel's demo environment
+ae_owner: Daniel
+web_url: https://caw.maximizercrmlive.com/MaximizerFSEDH
+database: MaximizerFSEDH
+api_base_url: https://api.maximizer.com/octopus
+pat_secret_name: MAX_PAT_AE_DANIEL
+local_env_file: .env.ae-daniel
+marker_key: CAST-ENV-ae-daniel
+enabled: true
+pool_size: 5

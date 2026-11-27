@@ -203,6 +203,37 @@ Works:
   missing records, not confirmed absence (DataHub Investments not installed).
 - **Appointment read by attendee** (`AbEntries` in SearchQuery) returns an
   error; find appointments by Key from the manifest.
+- **Demo cast fields (validated 2026-11-25, FSE, write + read-back via
+  engine/cast-sync.py):** the full map is `cast/fields.yaml`. Newly proven:
+  Client Status `$TYPEID(653)` (2=Active, 4=Deceased), Marital Status
+  `$TYPEID(128)`, Language `$TYPEID(650)` (2=English), Source `$TYPEID(742)`,
+  Referred By `$TYPEID(225)`, Spouse's Full Name `$TYPEID(222)`, Names of
+  Children `$TYPEID(549)`, Corporation Name `$TYPEID(820)`, Category (base
+  enum, 11=Partner), Mail ID `$TYPEID(922)` (holds the CAST- key), Box
+  `$TYPEID(923)` (holds the CAST-ENV- marker), and balances RIF `(34)`, Non
+  registered `(432)`, Savings `(32)`, Pension `(1024)`. Pick-list options are
+  read with `{"AbEntry": {"FieldOptions": {"<field>": [{"Key":1,"DisplayValue":1}]}}}`;
+  the Schema read returns `Items: null`. "Identification" in the Address Book
+  is the record Key, not a writable field. Date Last Contacted `$TYPEID(60059)`
+  is absent from the `$TREE /AbEntry` listing though writes work.
+  UDF/balance updates do not log audit notes; task and opportunity creates do.
+- **AE demo environments (2026-11-25):** MaximizerFSEVH/DH/SE/LM and
+  IQBoost2Demo share the API host and FSE's field IDs, but are an OLDER FSE
+  copy (69 Individuals, identical keys across all five). The FSE/Futureproof
+  name fingerprints do not match them; cast-sync uses the CAST-ENV- marker
+  instead. See `environments/` and `cast/config.yaml`.
+- **Outlook loop, what an approval writes (live test, Lou, FSE, 2026-11-26):**
+  the approved new cell goes to **Phone2**, not Phone1; the approved address
+  overwrites the contact's existing default address in place, and household
+  members' addresses follow it (they are linked); scenario 2 creates an
+  Appointment (found by StartDate window, not by attendee). The filled RRSP
+  form wrote no RSP balance. `engine/reset-pool.py` restores Phone1/address,
+  clears Phone2-4 and Email2-3, and deletes non-manifest children.
+  ACCEPTANCE PASSED 2026-11-26: after reset-pool.py --apply, re-sending
+  scenario 1 produced a new proposed change. Timings not yet recorded.
+- **Appointment window read works** (2026-11-26): `{"$AND": [{"StartDate":
+  {"$GE": ...}}, {"StartDate": {"$LE": ...}}]}` returns `AbEntries` as
+  AbEntry-form keys; compare on the decoded id part (`cast_lib.key_id`).
 
 Blocked:
 - **Emails cannot be fabricated.** InteractionLog rejects types 60002

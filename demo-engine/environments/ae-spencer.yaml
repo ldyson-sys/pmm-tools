@@ -1,0 +1,11 @@
+slug: ae-spencer
+display_name: Spencer's demo environment
+ae_owner: Spencer
+web_url: https://caw.maximizercrmlive.com/MaximizerFSESE
+database: MaximizerFSESE
+api_base_url: https://api.maximizer.com/octopus
+pat_secret_name: MAX_PAT_AE_SPENCER
+local_env_file: .env.ae-spencer
+marker_key: CAST-ENV-ae-spencer
+enabled: true
+pool_size: 5

@@ -1,0 +1,102 @@
+slug: gail-dupont
+cast_key: CAST-gail-dupont
+order: 1
+role: hero
+display_name: Gail DuPont
+summary: Moved from Atlanta to Calgary for a new job. Comes in to open her first RRSP. IQ Boost 2.0, Meetings module, form fill.
+transcript: rrsp_application_form_dupont_gail_v2.vtt
+meeting_day: "2026-11-19"        # re-date when the transcript is re-dated
+may_exist_in_sample_data: true   # FSE: already seeded by ai-early-access (DuPont Household + Gail as Contact)
+
+household:
+  key: CAST-hh-dupont
+  name: DuPont Household
+  entry_type: individual
+  owner: gail-dupont
+  extra_members: []              # Gail only. Never Luc or Anne.
+
+entry_type: contact
+
+locked:
+  first_name: Gail
+  middle_name: Marie
+  last_name: DuPont              # capital D, capital P
+  address: {line1: "10 - 210 River Road", city: Atlanta, province: GA, postal: null, country: United States}
+  phone: "555-456-4512"          # confirmed on the FSE record 2026-11-25
+  email: gail.dupont@mvsports.com   # FSE record holds gail.dupont@mail.test today; sync changes it (Lewis: emails match the bible)
+  job_title: Account Manager
+  employer: Mountain View Sports
+  record_type: client
+  client_status: active
+  balances_absent: [rsp, rsp_spousal, tfsa]
+locked_sources: {default: T, record_type: S, balances_absent: S}
+
+blank_on_purpose:
+  - birthdate
+  - citizenship (no field)
+  - residency (no field)
+  - beneficiaries (no field)
+  - any account or policy
+  - Luc Tremblay
+  - Anne DuPont
+
+profile:
+  preferred_name: Gail
+  client_since: "2024-11-12"     # bible says November 2024; day = first call date
+  source: null                   # "Website enquiry": no matching option (Group, Market, Phone In, Referral, Seminar)
+  segmentation: c               # Emerging, growth potential
+  language: english
+  recreation: Trail running, skiing, college basketball
+  primary_advisor: b_smith
+profile_sources: {default: I}
+profile_note: |
+  Client profile. Prefers email, then cell. Best reached before 8 a.m. or after 5 p.m.
+  Risk profile: balanced growth (questionnaire by phone).
+  Drinks her coffee black, always early to meetings.
+
+accounts: []
+policies: []
+
+timeline:
+  - id: first-call
+    type: note
+    when: "2024-11-12"
+    text: First call with Gail DuPont. Based in Atlanta, Account Manager at Mountain View Sports. Expects to relocate to Canada.
+    source: S
+  - id: welcome-pack
+    type: note
+    when: "2024-12-03"
+    text: Sent welcome pack and our cross-border newcomer checklist.
+    note: Bible says "Email note". Emails cannot be fabricated, so this is a note.
+    source: I
+  - id: id-docs
+    type: note
+    when: M-28d
+    text: ID documents received through the client portal.
+    source: S
+    decided: seed (Lewis 2026-11-25)
+  - id: risk-call
+    type: call
+    when: M-21d
+    time: "12:30"
+    duration_min: 20
+    subject: Risk questionnaire with Gail DuPont
+    text: Completed risk questionnaire. Balanced growth. Will come in to open her first RRSP.
+    source: S
+    decided: seed (Lewis 2026-11-25). Never mention Luc.
+  - id: rrsp-meeting
+    type: appointment
+    when: M
+    time: "09:30"
+    duration_min: 60
+    subject: RRSP meeting with Gail DuPont
+    location: In person, downtown office
+    source: S
+
+after_state:
+  see: stories/ai-early-access.md section 3
+
+do_not_seed: [Luc Tremblay, Anne DuPont, Calgary address, date of birth, citizenship]
+
+open_questions:
+  - On FSE her Atlanta address has no ZIP. Keep blank?

@@ -1,0 +1,76 @@
+slug: tomas-lindqvist
+cast_key: CAST-tomas-lindqvist
+order: 9
+role: list
+display_name: Tomas Lindqvist
+summary: Fills out the IQ Boost 2.0 list. Moved from Stockholm in 2024, never opened a Canadian registered account.
+transcript: null
+meeting_day: null
+may_exist_in_sample_data: false
+
+household:
+  key: CAST-hh-lindqvist
+  name: Lindqvist Household
+  entry_type: individual
+  owner: tomas-lindqvist
+  extra_members: []
+
+entry_type: contact
+
+# Locked = what keeps him on the list: an email, active, no RRSP and no TFSA.
+locked:
+  first_name: Tomas
+  last_name: Lindqvist
+  email: tomas.lindqvist@northshoreledger.ca
+  record_type: client
+  client_status: active
+  balances_absent: [rsp, rsp_spousal, tfsa]
+locked_sources: {default: I}
+
+blank_on_purpose: []
+
+profile:
+  birthdate: "1992-02-17"
+  address: {line1: "1102 - 1155 Seymour Street", city: Vancouver, province: BC, postal: V6B 0G3, country: Canada}
+  phone: "604-555-0151"
+  job_title: Senior software developer
+  employer: Northshore Ledger
+  marital_status: single
+  family_and_relatives: Lives with his dog, Saga
+  client_since: "2025-05-13"
+  source: referral
+  referred_by: A coworker
+  recreation: Bouldering, cross-country skiing, cooking
+  primary_advisor: b_smith
+profile_sources: {default: I}
+profile_note: |
+  Client profile. Moved from Stockholm in 2024. Has employee stock options.
+  Has not opened a Canadian registered account yet.
+
+accounts:
+  - {kind: non_registered, balance: 18000, level: household, held: advisor, lock: true, source: I}
+policies: []
+
+timeline:
+  - id: intro
+    type: appointment
+    when: "2025-05-13"
+    time: "12:00"
+    duration_min: 45
+    subject: Intro meeting with Tomas Lindqvist
+    source: I
+  - id: account-opened
+    type: note
+    when: "2025-06-10"
+    text: Non-registered investment account opened. Initial deposit from savings.
+    source: I
+  - id: rrsp-vs-tfsa
+    type: note
+    when: "2026-02-11"
+    text: Asked about RRSP vs TFSA, will revisit after his first Canadian tax return.
+    note: Bible says "email"; held as a note.
+    source: I
+
+after_state: {}
+do_not_seed: []
+open_questions: []

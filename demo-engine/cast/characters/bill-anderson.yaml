@@ -1,0 +1,111 @@
+slug: bill-anderson
+cast_key: CAST-bill-anderson
+order: 5
+role: alternate
+display_name: Bill Anderson
+summary: One long planning meeting that produces an RSP transfer to BMO InvestorLine, plus a TFSA, spousal RSP, RESP, wills and insurance.
+transcript: bmo_personal_account_transfer_anderson_bill.vtt
+meeting_day: "2026-10-28"        # Wed evening. Lewis 2026-11-25: a weekday the same week as Martin. Fits the transcript (statement due Oct 30)
+may_exist_in_sample_data: true   # NOT found on FSE (probe 2026-11-25)
+
+household:
+  key: CAST-hh-anderson
+  name: Anderson Household
+  entry_type: individual
+  owner: bill-anderson
+  extra_members: []              # Sandra and Lily are characters of their own
+
+entry_type: contact
+
+locked:
+  first_name: Bill               # not William
+  last_name: Anderson
+  address: {line1: 123 Main Street, city: New York, province: NY, postal: null, country: United States}
+  phone: "555-559-1234"
+  email: banderson@ue.com
+  job_title: Shipper and receiver
+  employer: Ultimate Experience
+  record_type: client
+  client_status: active
+  balances_absent: []
+locked_sources: {default: T}
+
+blank_on_purpose:
+  - birthdate
+  - citizenship (no field)
+  - Lily's age
+  - Toronto address
+  - 416 phone number
+  - new email
+  - new job title
+  - account numbers
+  - BMO application
+  - insurance details
+
+profile:
+  client_since: M-4mo
+  source: referral
+  referred_by: A colleague at work
+  segmentation: b               # Planning client, flat fee
+  recreation: Fishing, Mets fan, weekend barbecues
+  primary_advisor: b_smith
+profile_sources: {default: I}
+profile_note: |
+  Client profile. Flat-fee planning client. Prefers cell, evenings.
+
+# From the planning note [T]. KYC balance-sheet fields record assets wherever
+# held, so held-away plans go here. Lewis 2026-11-25: yes, seed them.
+accounts:
+  - {kind: rsp, balance: 128000, level: household, held: away, institution: Lakeshore Securities, lock: true, source: T}
+  - {kind: tfsa, balance: 41000, level: household, held: away, institution: Lakeshore Securities, lock: true, source: T}
+  - {kind: rsp_spousal, balance: 34000, level: household, held: away, institution: Lakeshore Securities, note: Sandra's, Bill contributor, lock: true, source: T}
+  - {kind: pension, balance: 62000, level: household, held: away, institution: employer DC plan, 4 percent match, lock: false, source: T}
+  - {kind: savings, balance: 22000, level: household, held: away, institution: BMO, note: includes a $15,000 emergency fund, lock: false, source: T}
+  # Fidelity IRA (balance not stated) and the ~$410,000 mortgage: in the planning note only.
+policies: []
+
+timeline:
+  - id: discovery
+    type: appointment
+    when: M-4mo
+    time: "18:00"
+    duration_min: 60
+    subject: Discovery meeting with Bill and Sandra Anderson
+    source: I
+  - id: planning-note
+    type: note
+    when: M-75d
+    text: |
+      Planning note. Bill's RSP at Lakeshore about $128,000. Bill's TFSA at Lakeshore about $41,000.
+      Sandra's spousal RSP at Lakeshore about $34,000, Bill contributor. Bill's IRA at Fidelity (balance not stated).
+      DC pension with 4 percent match about $62,000. BMO savings about $22,000 including a $15,000 emergency fund.
+      Mortgage about $410,000. Target 80/20. $500 a month RSP, $300 a month TFSA.
+      Bill is 52 and wants to retire at 62.
+    source: T
+  - id: planning-2
+    type: appointment
+    when: M-75d
+    time: "18:00"
+    duration_min: 90
+    subject: "Planning meeting 2: goals and current accounts"
+    source: I
+  - id: fee-agreement
+    type: note
+    when: M-30d
+    text: Sent fee agreement and data-gathering checklist.
+    note: Bible says "Email note"; held as a note.
+    source: I
+  - id: meeting
+    type: appointment
+    when: M
+    time: "18:00"
+    duration_min: 120
+    subject: Planning meeting with Bill and Sandra Anderson
+    source: T
+
+after_state:
+  see: stories/ai-early-access.md section 5c
+
+do_not_seed: [William, account LS-7730-4418, BMO application IL 58210937, Toronto address]
+
+open_questions:

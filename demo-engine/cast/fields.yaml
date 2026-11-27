@@ -1,0 +1,60 @@
+# Logical field name -> Octopus API field, for the demo cast.
+# Character files use the logical names only. Verified on FSE unless marked.
+# "validated" = written and read back in an earlier run (CLAUDE.md).
+# "schema" = seen in the 2026-11-25 read-only schema probe, never written yet.
+
+entry:
+  first_name:   {api: FirstName, status: validated}
+  middle_name:  {api: MiddleName, status: validated}
+  last_name:    {api: LastName, status: validated}
+  job_title:    {api: Position, status: validated}
+  employer:     {api: "Udf/$TYPEID(121)", status: validated}
+  phone:        {api: Phone1, shape: "{Number: x}", status: validated}
+  email:        {api: Email1, shape: "{Address: x, Default: true, Description: Home}", status: validated}
+  address:      {api: Address, shape: "nested, by Address Key; read via Address object", status: validated}
+  record_type:  {api: "Udf/$NAME(WM_Client Info\\Record Type - Mandatory)", status: validated,
+                 options: {client: "1", prospect: "2", referral_source: "3", other_professional: "4", corporate: "7", leads: "8"}}
+  client_status: {api: "Udf/$TYPEID(653)", status: schema,
+                 options: {inactive: "1", active: "2", closed: "3", deceased: "4", prospect: "5", active_but_retired: "6", cancelled: "7"}}
+  primary_advisor: {api: "Udf/$TYPEID(437)", status: validated}
+  birthdate:    {api: "Udf/$TYPEID(124)", status: validated}
+  marital_status: {api: "Udf/$TYPEID(128)", status: schema,
+                 options: {married: "1", single: "2", divorced: "3", common_law: "4", widowed: "5", separated: "6", engaged: "7"}}
+  language:     {api: "Udf/$TYPEID(650)", status: schema, options: {french: "1", english: "2"}}
+  client_since: {api: "Udf/$TYPEID(228)", status: validated, note: "stores on households"}
+  referred_by:  {api: "Udf/$TYPEID(225)", status: schema, max_len: 29}
+  source:       {api: "Udf/$TYPEID(742)", status: schema,
+                 options: {group: "1", market: "2", phone_in: "3", referral: "4", seminar: "5"}}
+  segmentation: {api: "Udf/$TAG(WME_CLIENTINFO_SEGMENTATION)", status: validated,
+                 options: {a: "1", b: "2", c: "3", d: "4", gold: "5"}}
+  recreation:   {api: "Udf/$TYPEID(208)", status: validated, note: "stores on households"}
+  hobbies:      {api: "Udf/$TYPEID(211)", status: schema}
+  family_and_relatives: {api: "Udf/$TYPEID(207)", status: validated, note: "stores on households"}
+  spouse_name:  {api: "Udf/$TYPEID(222)", status: schema}
+  children_names: {api: "Udf/$TYPEID(549)", status: schema}
+  corporation_name: {api: "Udf/$TYPEID(820)", status: schema}
+  life_insurance: {api: "Udf/$NAME(WM_Client Info\\Additional Info\\Life Insurance)", status: validated, options: {"yes": "2", "no": "1"}}
+  category:     {api: Category, status: schema, options: {consultant: "3", partner: "11", client: "18"}}
+  date_last_contacted: {api: "Udf/$TYPEID(60059)", status: validated, schema_hidden: true}   # not in the $TREE listing (2026-11-25) but writes validated; base field LastContactDate also exists
+
+# Balance-sheet currency UDFs. Write NUMBERS. IQ Boost 2.0 reads rsp,
+# rsp_spousal and tfsa on the household AND its contacts. The KYC balance sheet
+# records assets wherever they are held, so a held-away plan goes here too.
+balances:
+  rsp:          {api: "Udf/$TYPEID(33)", status: validated}
+  rsp_spousal:  {api: "Udf/$TYPEID(436)", status: validated}
+  tfsa:         {api: "Udf/$TYPEID(36)", status: validated}
+  resp:         {api: "Udf/$TYPEID(37)", status: validated}
+  rif:          {api: "Udf/$TYPEID(34)", status: schema}
+  non_registered: {api: "Udf/$TYPEID(432)", status: schema}
+  savings:      {api: "Udf/$TYPEID(32)", status: schema}
+  pension:      {api: "Udf/$TYPEID(1024)", status: schema}
+  other_liquid: {api: "Udf/$TYPEID(212)", status: schema}
+
+# Types the tenant cannot hold through the API (CLAUDE.md, closed findings).
+not_holdable:
+  - accounts_module_rows       # policies, account numbers, held-away account rows
+  - documents_and_filled_forms
+  - processed_meetings
+  - actions_items
+  - emails                     # only real Outlook capture

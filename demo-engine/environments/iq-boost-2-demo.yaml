@@ -1,0 +1,12 @@
+slug: iq-boost-2-demo
+display_name: General IQ Boost 2.0 demo environment
+ae_owner: null
+web_url: https://caw.maximizercrmlive.com/IQBoost2Demo
+database: IQBoost2Demo
+api_base_url: https://api.maximizer.com/octopus
+pat_secret_name: MAX_PAT_IQ_BOOST_2_DEMO
+local_env_file: .env.iq-boost-2-demo
+marker_key: CAST-ENV-iq-boost-2-demo
+enabled: true
+pool_size: 5
+notes: Shared environment, no single AE owner.

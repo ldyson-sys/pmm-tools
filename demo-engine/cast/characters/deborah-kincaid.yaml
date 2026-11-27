@@ -1,0 +1,81 @@
+slug: deborah-kincaid
+cast_key: CAST-deborah-kincaid
+order: 11
+role: list
+display_name: Deborah Kincaid
+summary: Fills out the IQ Boost 2.0 list. Business owner who pays herself in dividends, so she has never built RRSP room. Thinking about succession.
+transcript: null
+meeting_day: null
+may_exist_in_sample_data: false
+
+household:
+  key: CAST-hh-kincaid
+  name: Kincaid Household
+  entry_type: individual
+  owner: deborah-kincaid
+  extra_members:
+    - {first_name: Ross, last_name: Kincaid, relationship: spouse, client: false, source: I}
+
+entry_type: contact
+
+locked:
+  first_name: Deborah
+  last_name: Kincaid
+  email: deb@kincaidlandscaping.ca
+  record_type: client
+  client_status: active
+  balances_absent: [rsp, rsp_spousal, tfsa]
+locked_sources: {default: I}
+
+blank_on_purpose: []
+
+profile:
+  birthdate: "1968-11-04"
+  address: {line1: 2471 Lakeshore Road, city: Kelowna, province: BC, postal: V1W 3K6, country: Canada}
+  phone: "250-555-0193"
+  job_title: Owner
+  employer: Kincaid Landscaping Ltd.
+  corporation_name: Kincaid Holdings Ltd.
+  marital_status: married
+  spouse_name: Ross Kincaid
+  family_and_relatives: Married to Ross; two adult sons; first grandchild due next spring
+  client_since: "2019-03-12"
+  recreation: Wine club, golf
+  primary_advisor: b_smith
+profile_sources: {default: I}
+profile_note: |
+  Client profile. Pays herself in dividends, so has never built RRSP room.
+  Thinking about succession for Kincaid Landscaping.
+
+accounts:
+  - kind: non_registered
+    balance: 420000
+    level: household
+    held: advisor
+    note: Corporate investment account, Kincaid Holdings Ltd. No corporate-account field exists; held as non-registered.
+    lock: true
+    source: I
+policies: []
+
+timeline:
+  - id: onboarding
+    type: note
+    when: "2019-03-12"
+    text: Onboarding. Corporate investment account opened for Kincaid Holdings Ltd.
+    source: I
+  - id: corp-review
+    type: note
+    series: {first: "2020-03-17", last: "2026-03-17", every_years: 1}
+    text: Annual corporate account review. Dividend plan for the year confirmed.
+    source: I
+  - id: succession-opp
+    type: opportunity
+    when: R
+    subject: Succession and retirement income plan
+    stage: Discovery              # needs the stage name in "Default Accounts Process"; verify in phase 4
+    close: R+120d                 # invented; keep inside the calendar year where possible
+    source: I
+
+after_state: {}
+do_not_seed: []
+open_questions: []

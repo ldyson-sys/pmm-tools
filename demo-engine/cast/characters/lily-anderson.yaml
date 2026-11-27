@@ -1,0 +1,38 @@
+slug: lily-anderson
+cast_key: CAST-lily-anderson
+order: 7
+role: household-member
+display_name: Lily Anderson
+summary: Bill and Sandra's daughter. Household member only, not a client in her own right.
+transcript: bmo_personal_account_transfer_anderson_bill.vtt
+meeting_day: "2026-10-28"        # Wed evening. Lewis 2026-11-25: a weekday the same week as Martin. Fits the transcript (statement due Oct 30)
+may_exist_in_sample_data: true   # NOT found on FSE (probe 2026-11-25)
+
+household:
+  owner: bill-anderson
+
+entry_type: contact
+
+locked:
+  first_name: Lily
+  last_name: Anderson
+  address: {line1: 123 Main Street, city: New York, province: NY, postal: null, country: United States}
+  phone: null
+  email: null
+  record_type: null              # household member only
+  balances_absent: [resp]        # the meeting opens her RESP
+locked_sources: {default: T}
+
+blank_on_purpose: [birthdate, age, RESP]
+
+profile:
+  recreation: Soccer, piano
+profile_sources: {default: I}
+profile_note: null
+
+accounts: []
+policies: []
+timeline: []
+after_state: {}
+do_not_seed: []
+open_questions: []

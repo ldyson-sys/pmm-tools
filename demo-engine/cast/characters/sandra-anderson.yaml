@@ -1,0 +1,41 @@
+slug: sandra-anderson
+cast_key: CAST-sandra-anderson
+order: 6
+role: household-member
+display_name: Sandra Anderson
+summary: Bill's spouse. In the Anderson planning meeting.
+transcript: bmo_personal_account_transfer_anderson_bill.vtt
+meeting_day: "2026-10-28"        # Wed evening. Lewis 2026-11-25: a weekday the same week as Martin. Fits the transcript (statement due Oct 30)
+may_exist_in_sample_data: true   # NOT found on FSE (probe 2026-11-25)
+
+household:
+  owner: bill-anderson
+
+entry_type: contact
+
+locked:
+  first_name: Sandra
+  last_name: Anderson
+  address: {line1: 123 Main Street, city: New York, province: NY, postal: null, country: United States}
+  phone: "555-559-1234"
+  email: null                    # blank on file per the bible
+  job_title: Part time at the library
+  employer: null
+  record_type: client
+  client_status: active
+  balances_absent: []
+locked_sources: {default: T}
+
+blank_on_purpose: [birthdate, email, employer, Toronto address, new email]
+
+profile:
+  recreation: Book club, community theatre
+profile_sources: {default: I}
+profile_note: null               # bible: preferred contact email, but she has no email on file. Left out.
+
+accounts: []                     # her spousal RSP sits on the household (bill-anderson.yaml)
+policies: []
+timeline: []                     # shared timeline lives on Bill's file
+after_state: {}
+do_not_seed: []
+open_questions: []
