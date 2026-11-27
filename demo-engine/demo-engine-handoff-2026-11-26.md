@@ -184,11 +184,30 @@ P7 skill + handoff + commit. **P1 to P4 DONE. Nothing committed yet.**
    this handoff; confirm no `.env*`, `manifests/`, `reports/`, `exports/`
    staged; push only on his OK.
 2. If Lewis approved Lou's second proposal: `reset-pool.py --env fse --apply`.
-3. P5 (needs Lewis's go-ahead): dry-run then apply cast-sync per AE env
-   (first sync = marker + deletions + list shaping), verify IQ list, then
-   write `engine/export-pool-list.py` -> `exports/demo-pool-clients.csv`
-   (Slot, ClientName, FirstName, SpouseFirstName, ClientMailbox,
-   NewAddress, NewPhone, Active). Victoria once her token exists.
+3. P5 **APPLIED 2026-11-27** to ae-daniel, ae-spencer, ae-luis,
+   iq-boost-2-demo (38 cast records, timeline, baseline, marker each).
+   Computed IQ list = DuPont/Kincaid/Lindqvist/Whitford in all four
+   (Luis also shows "Lou Castellano", see below). Remaining:
+   - Lewis/AEs in each UI: Deborah's opp stage -> Discovery; ask IQ Boost
+     the RRSP/TFSA question and compare.
+   - Old records KEPT (Lewis: AEs have tasks/opps on them): Bill Graham,
+     John Smith, Jameson Thomas everywhere; bare Gail DuPont in Spencer and
+     IQ Boost (shows as a second "Gail DuPont"). Deletion retries each sync
+     (fixed: deletions_done is only set when nothing was refused).
+   - Cameron skip narrowed to exact names (`skip_households` in
+     config.yaml); David&Susan and Michael&Jennifer Cameron Families topped
+     up (Lewis approved).
+   - **ae-luis: someone created an Individual "Lou Castellano" (19:39Z) and
+     a Contact "Lou Castellano" (19:41Z, with email) after the cast went
+     in.** Possibly the Outlook add-in failing to match cast Lou (first name
+     "Louis"?). A rerun topped it up by mistake; reverted and read back.
+     cast-sync now skips Individuals created after the cast. Ask Luis what
+     he did before deleting anything; reset-pool may remove the Contact if
+     it sits under the cast household.
+   - `engine/export-pool-list.py` -> `exports/demo-pool-clients.csv` done
+     (5 rows, all Active). Lou's NewPhone 604-601-8002 is non-555 (from
+     Jin's video).
+   - Victoria once her token exists.
 4. P6: network check from a GitHub runner; solve the runner-has-no-manifest
    problem; `.github/workflows/nightly-demo-reset.yml` at the GIT ROOT
    (`~/Claude Code/.github/`, not demo-engine), cron `47 4 * * *` +

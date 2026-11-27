@@ -486,6 +486,7 @@ class Sync:
                     for v in o:
                         walk(v)
             walk(json.load(open(backup)))
+        before = len(self.problems)
         for r in spec.get("records", []):
             first, last = r["name"].split(" ", 1)
             if r.get("key") == "from_backup" and r["name"] in known:
@@ -519,7 +520,9 @@ class Sync:
                 self.save()
                 if not ok:
                     self.problems.append(f"delete {r['name']} failed {res.get('Code')}")
-        if self.apply:
+        # Only close the deletion step when every record was deleted or absent; a refused or
+        # failed delete must be retried on the next sync, not silently forgotten.
+        if self.apply and len(self.problems) == before:
             self.m["deletions_done"] = TODAY
             self.save()
 
@@ -528,7 +531,7 @@ class Sync:
         rsp_f, tfsa_f = self.fields["rsp"]["api"], self.fields["tfsa"]["api"]
         sp_f = self.fields["rsp_spousal"]["api"]
         rows = self.env.entries({"Type": {"$EQ": "Individual"}}, ["FirstName", "LastName", rsp_f, tfsa_f, sp_f,
-                                                                   self.key_field])
+                                                                   self.key_field, "CreationDate"])
         targets = []
         if self.env.slug == "fse":
             for h in shp.get("households", []):
@@ -539,8 +542,16 @@ class Sync:
                 targets.append((match[0], h["add"]["rsp"], h["add"]["tfsa"]))
         elif self.env.slug in (shp.get("ae_environments") or {}).get("applies_to", []):
             cast_keys = {v["key"] for v in self.m["records"].values()}
+            skip = set((shp.get("ae_environments") or {}).get("skip_households") or [])
+            # Records an AE creates after the cast went in are theirs (e.g. an Outlook add-in
+            # "create contact"): never top them up. Cutoff = earliest cast household creation.
+            cast_ids = {L.key_id(k) for k in cast_keys if k}
+            cast_created = [str(r.get("CreationDate") or "") for r in rows if L.key_id(r["Key"]) in cast_ids]
+            cutoff = min([c for c in cast_created if c] or [""])
             for r in rows:
-                if r["Key"] in cast_keys or L.flat(r.get(self.key_field)) or "Cameron" in (r.get("LastName") or ""):
+                if r["Key"] in cast_keys or L.flat(r.get(self.key_field)) or (r.get("LastName") or "").strip() in skip:
+                    continue
+                if cutoff and str(r.get("CreationDate") or "") >= cutoff:
                     continue
                 targets.append((r, L.pick_amount(r["Key"], 20000, 180000, "rsp"),
                                 L.pick_amount(r["Key"], 8000, 60000, "tfsa")))

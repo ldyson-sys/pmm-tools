@@ -68,7 +68,11 @@ list_shaping:
   ae_environments:
     applies_to: [ae-victoria, ae-daniel, ae-spencer, ae-luis, iq-boost-2-demo]
     mode: pair_every_non_cast_individual_household
-    skip: [Cameron household records]   # bible: never modify the Cameron household
+    # Bible: never modify the Cameron household (Lou and Nancy). Exact LastName
+    # matches only. The AE copies also hold "David and Susan Cameron Family" and
+    # "Michael and Jennifer Cameron Family", unrelated to the story; a substring
+    # skip left them on the IQ list, so Lewis approved topping them up (2026-11-27).
+    skip_households: ["Lou and Nancy Cameron Family", "Cameron Family"]
 
 # Non-cast records Lewis approved for deletion on the FIRST sync of each AE
 # environment (2026-11-25). Matched by record key, which is identical across the
