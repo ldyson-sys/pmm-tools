@@ -19,12 +19,19 @@ This job runs daily and posts a Teams card the moment any of these is true:
                 reaching it. A pipeline can pass every other check while receiving
                 nothing at all.
   4. RUNS     — the daily poll workflow last failed, or has not run for RUN_GAP_DAYS.
+                Catches a disabled schedule or a workflow that never starts. Needs
+                GITHUB_TOKEN; skipped when running locally without one.
   5. NEWSLETTER — last month's broadcast never reached Resend. Broadcasts run
                 unattended, and a failure otherwise shows up only as a Teams card
                 that can be missed, so a whole month can pass unnoticed. Quiet
                 until the 4th, since the cron fires on the 1st-3rd.
-                Catches a disabled schedule or a workflow that never starts. Needs
-                GITHUB_TOKEN; skipped when running locally without one.
+  6. ENABLED  — every workflow in the repo is in state `active`. The newsletter
+                workflow was disabled by hand on 2026-11-02 and the 1 December
+                send silently never ran; the RUNS check only watches the daily
+                poll, and NEWSLETTER only notices on the 4th, after the miss.
+                This flags a disabled workflow the next morning instead. Needs
+                GITHUB_TOKEN. It cannot see itself disabled: a disabled health
+                check runs nothing, so that case has no alarm.
 
 Silent when everything is healthy — a daily "all fine" card would be trained out
 of people within a week. Use --always-notify to force a card for testing.
@@ -157,6 +164,57 @@ def check_runs() -> dict:
             "detail": f"last run {last['conclusion'] or last['status']}, {age} day(s) ago"}
 
 
+def evaluate_workflow_states(workflows: list) -> dict:
+    """
+    Pure decision for check_workflows_enabled(), split out so it can be tested
+    without GitHub. `workflows` is the API's `workflows` list.
+
+    Anything other than `active` is a problem: `disabled_manually` (someone
+    clicked Disable), `disabled_inactivity` (60 days without a commit),
+    `disabled_fork`, or `deleted`. Every workflow here is on a cron, so a
+    disabled one means a job that silently stops happening.
+    """
+    if not workflows:
+        return {"name": "Workflows enabled", "ok": False,
+                "detail": "GitHub returned no workflows for this repository"}
+    off = [w for w in workflows if w.get("state") != "active"]
+    if not off:
+        return {"name": "Workflows enabled", "ok": True,
+                "detail": f"all {len(workflows)} workflows active"}
+    hints = {
+        "disabled_manually": "someone disabled it in the Actions tab",
+        "disabled_inactivity": "GitHub disabled it after 60 days without a commit",
+    }
+    return {
+        "name": "Workflows enabled", "ok": False,
+        "detail": f"{len(off)} workflow(s) disabled, so their schedules will not fire: "
+                  + ", ".join(f"{w.get('name')} ({w.get('state')})" for w in off),
+        "extra": [f"{w.get('path')}: {hints.get(w.get('state'), 'not active')}"
+                  for w in off]
+                 + ["Re-enable in the repo's Actions tab (select the workflow, "
+                    "then 'Enable workflow'), or: gh workflow enable <file>"],
+    }
+
+
+def check_workflows_enabled() -> dict:
+    token = os.environ.get("GITHUB_TOKEN", "")
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    if not token or not repo:
+        return {"name": "Workflows enabled", "ok": True,
+                "detail": "skipped (no GITHUB_TOKEN)", "skipped": True}
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}/actions/workflows?per_page=100",
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                 "User-Agent": "ci-healthcheck"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            workflows = json.load(r)["workflows"]
+    except Exception as e:
+        return {"name": "Workflows enabled", "ok": False,
+                "detail": f"could not read workflow states: {e}"}
+    return evaluate_workflow_states(workflows)
+
+
 def check_newsletter(today=None) -> dict:
     """
     Did last month's newsletter actually go out?
@@ -204,7 +262,8 @@ def run(always_notify: bool = False) -> dict:
 
     logger.info("=== Pipeline health check ===")
     results = []
-    for fn in (check_key, check_backlog, check_freshness, check_runs, check_newsletter):
+    for fn in (check_key, check_backlog, check_freshness, check_runs,
+               check_workflows_enabled, check_newsletter):
         try:
             results.append(fn())
         except Exception as e:

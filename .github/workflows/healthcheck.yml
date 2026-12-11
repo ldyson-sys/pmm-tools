@@ -42,8 +42,9 @@ jobs:
           TEAMS_GENERAL_WEBHOOK: ${{ secrets.TEAMS_GENERAL_WEBHOOK }}
           # Lets the check confirm last month's newsletter actually reached Resend.
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          # Lets the check read the daily poll's run history, so it can spot a
-          # schedule that has stopped firing. Provided automatically by Actions.
+          # Lets the check read the daily poll's run history and every workflow's
+          # enabled/disabled state, so it can spot a schedule that has stopped
+          # firing. Provided automatically by Actions.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |

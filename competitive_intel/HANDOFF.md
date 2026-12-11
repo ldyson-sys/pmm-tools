@@ -1,5 +1,5 @@
 # Competitive Intelligence System — Handoff Doc
-**Last updated:** 2026-10-02
+**Last updated:** 2026-12-11
 **Repo:** https://github.com/ldyson-sys/pmm-tools
 **Project path:** `/Users/lewisdyson/Claude Code/competitive_intel/`
 
@@ -190,11 +190,12 @@ All set in `.env` (local) and GitHub Actions secrets (CI). Both must be kept in 
 - **Prompt caching still inert.** The scoring system prompt is 806 tokens against a 1,024-token minimum on Sonnet 5, proven by 66 live calls returning `cache_read_input_tokens: 0`. Crossing 1,024 with genuinely useful content (a "what cosmetic noise looks like" section) would make the prefix cacheable at 0.1x across each run's ~25 back-to-back calls. Worth roughly $1/month, more than every other cost lever combined, and it should sharpen scoring on the ~67% of rows that are cosmetic.
 - **`requirements.txt` allows `anthropic>=0.40.0`.** CI installed 1.3.0 while this Mac runs 0.96.0. Pinning needs a local upgrade first.
 - **Nothing logs `response.usage`**, so spend is measured by `count_tokens` arithmetic rather than observed.
-- **GitHub disables scheduled workflows after 60 days of repository inactivity.** Any commit resets the clock.
+- **GitHub disables scheduled workflows after 60 days of repository inactivity.** Any commit resets the clock. The health check now flags a disabled workflow (see 2026-12-11), but inactivity disables the health check too, so this case still has no alarm.
+- **Nobody knows who disabled the newsletter workflow on 2026-11-02 or why** (see 2026-12-11). If it was deliberate, the reason should be written here.
 
 **Next steps, in order:**
 
-1. **Check the 2026-11-02 (Monday) broadcast** of October, the first in the new Product Updates format. Look for: one bullet per competitor, product changes only, no paragraphs. If the model writes paragraphs anyway, the renderer degrades to plain bullets rather than the bold block, so it will still be readable.
+1. **Watch the 2027-01-01 broadcast** (December's edition). First scheduled send since the newsletter workflow was re-enabled. If `CI Newsletter 2026-12` is not in Resend by the 4th, the health check will say so.
 2. Consider pushing the scoring prompt past 1,024 tokens (see caching above). Largest remaining cost lever and a quality improvement.
 3. Check the `developers.hubspot.com/changelog` watch selector, then keep or drop it.
 4. Optional: raise `get_monthly_changes(min_score=...)` from 1 to 3 so the newsletter generator stops receiving the ~67% of rows that are cosmetic. Largest single input-token cost in the system.
@@ -202,7 +203,26 @@ All set in `.env` (local) and GitHub Actions secrets (CI). Both must be kept in 
 Related Cowork handoffs, for the frenemy context: `/Users/lewisdyson/PMM/Cowork/focal-partnership-handoff-2026-08-21.md` and `/Users/lewisdyson/PMM/Cowork/continuum-integration-handoff-2026-08-11.md`.
 
 
-### Latest update — 2026-10-01: newsletter Product Updates became a per-competitor changelog
+### Latest update — 2026-12-11: November newsletter missed; health check now watches workflow state
+
+**What happened.** The 1 December broadcast of November never ran. The `Newsletter (Monthly Broadcast)` workflow was in state `disabled_manually`, changed at **2026-11-02 22:20 UTC**, about 16 minutes after October's manual dispatch sent (22:04 UTC). Who disabled it and why is unknown; nothing in the repo or this doc records it. Not the 60-day inactivity rule, which shows as `disabled_inactivity`. No runs at all after 2026-11-02, so the job's `if: failure()` Teams card never fired either. The only signal was the Newsletter health check from 4 December ("no Resend broadcast named 'CI Newsletter 2026-11'").
+
+**Recovery (2026-12-11).** Workflow re-enabled in the Actions tab (API state `active` at 15:09 UTC). November sent by manual dispatch, run #11, `confirm=SEND`, year 2026 / month 11, using the GitHub secrets rather than the local `.env`. Resend broadcast `bc9bebd0-3069-4963-8fcc-16e3d291b74a`, `CI Newsletter 2026-11`, to the CI Newsletter audience; it sat at `queued` for a few minutes, then sent (confirmed by Lewis). Lead story: Wealthbox bundling 24 AI Agents free on every plan.
+
+**Status of earlier open items.** October (`CI Newsletter 2026-10`) sent 2026-11-02 22:04 UTC by manual dispatch, not the scheduled run. The 1 Nov run was a Sunday and the business-day gate skipped it as designed; there is no scheduled run for 2 Nov in the Actions history, so the manual run stood in for it.
+
+**Fix: sixth health check, "Workflows enabled".** `check_workflows_enabled()` in `jobs/healthcheck.py` lists every workflow in the repo and fails if any is not `active`, naming the workflow, the state and the likely cause (`disabled_manually` = someone clicked Disable; `disabled_inactivity` = 60 days without a commit). It catches a disabled workflow on the next daily health check, not on the 4th after a missed send. The decision logic is the pure function `evaluate_workflow_states()` so it tests without GitHub. Uses the `GITHUB_TOKEN` the workflow already passes; skipped locally without one. An API error counts as a failure, not a crash, like the other checks.
+
+| Check | Fires when |
+|---|---|
+| Workflows enabled | any workflow in the repo is not `active` (disabled by hand, by inactivity, or deleted) |
+
+- Tests: `python3 -m scripts.test_workflow_states` (15 offline checks, all pass); `scripts.test_broadcast_guard` still passes.
+- Verified live against the real repo: all 3 workflows `active` → healthy. Replaying November's state (newsletter `disabled_manually`) → fails and names it.
+- **Limit:** it cannot see itself. If the health check workflow is the one disabled, nothing runs and nothing alerts. Inactivity disables all three at once, so the 60-day gap is still open.
+- Rejected: checking only the newsletter workflow. Every workflow here runs on a schedule, so any one being disabled is the same failure.
+
+### Earlier — 2026-10-01: newsletter Product Updates became a per-competitor changelog
 
 Commit `d3ac7d7` on `main`. Files: `resources/newsletter_system_prompt.txt`, `agents/newsletter_agent.py`.
 
